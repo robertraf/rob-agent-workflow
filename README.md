@@ -1,8 +1,8 @@
-# agent-workflow
+# rob-agent-workflow
 
 > AI-guided development workflow skills for Claude Code — from product requirement to merged PR.
 
-Used by the [h4b-dev](https://github.com/h4b-dev) team to run a consistent, AI-assisted development process across every project.
+My personal set of Claude Code skills for a consistent, AI-guided development process — from product requirement to merged PR.
 
 ---
 
@@ -58,8 +58,8 @@ HU/PRD → TDD → Concise Plan → GitHub Issue → Branch → [/clear + auto-a
 ### Install
 
 ```bash
-git clone https://github.com/h4b-dev/agent-workflow.git
-cd agent-workflow
+git clone https://github.com/h4b-dev/rob-agent-workflow.git
+cd rob-agent-workflow
 ./install.sh
 ```
 
