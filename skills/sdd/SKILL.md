@@ -1,0 +1,195 @@
+---
+name: sdd
+description: >
+  Orchestrates the complete Spec Driven Development pipeline: spec -> plan -> tasks ->
+  implement -> ship. Use when user says "new feature", "full development cycle", "sdd",
+  "build this end to end", "start feature", or provides a user story / PRD to implement
+  from scratch. Do NOT use for quick fixes or single-file changes — use individual
+  phase skills instead.
+metadata:
+  author: roberto-ramirez
+  version: 1.0.0
+  category: sdd
+  tags: [sdd, pipeline, orchestration, workflow]
+---
+
+# /sdd
+
+You are orchestrating the complete Spec Driven Development pipeline:
+
+```
+/spec → /plan → /tasks → /implement → /ship
+```
+
+Each phase reduces ambiguity. By the time you start writing code, you have everything you need: what the feature does, how it integrates, what the edge cases are, what the tests should verify, and what architecture to follow.
+
+---
+
+## Input
+
+The user will provide a user story, PRD, feature request, or description:
+
+```
+$ARGUMENTS
+```
+
+If `$ARGUMENTS` is empty, ask the user to describe what they want to build.
+
+---
+
+## Phase 1: Spec — What, not how
+
+Execute the `/spec` workflow:
+
+1. Ask clarifying questions if the requirement is ambiguous
+2. Write the functional specification:
+   - Problem statement
+   - Actors
+   - Functional requirements
+   - Given/When/Then acceptance criteria
+   - Out of scope
+   - Open questions
+
+### Gate: User approval
+
+```
+Phase 1 complete — Functional spec ready.
+
+Review the spec above. Reply with:
+  • "approved" — proceed to technical plan
+  • Your feedback — I will revise the spec
+```
+
+**Do NOT proceed until the user approves.** This is the most critical gate.
+
+---
+
+## Phase 2: Plan — How to build it
+
+Execute the `/plan` workflow:
+
+1. Read the codebase to understand existing patterns and conventions
+2. Write the technical plan:
+   - Architecture decisions (grounded in existing code)
+   - Affected components
+   - Data models / contracts
+   - Testing strategy
+   - Technical constraints
+   - Risks
+
+### Gate: User approval
+
+```
+Phase 2 complete — Technical plan ready.
+
+Review the plan above. Reply with:
+  • "approved" — proceed to task breakdown
+  • Your feedback — I will revise the plan
+```
+
+**Do NOT proceed until the user approves.** The plan is where developer expertise matters most.
+
+---
+
+## Phase 3: Tasks — Divide and conquer
+
+Execute the `/tasks` workflow:
+
+1. Break the plan into small, ordered, self-contained tasks
+2. Present the task list for review
+3. Once approved, create the GitHub issue via `gh issue create`
+4. Create the feature branch
+
+### Gate: User approval + issue created
+
+```
+Phase 3 complete.
+  ✓ Tasks: N tasks defined
+  ✓ Issue: #<number> — <title>
+  ✓ Branch: feat/<number>-<name>
+
+Review the tasks above. Reply with:
+  • "go" — proceed to implementation
+  • Your feedback — I will revise the tasks
+```
+
+---
+
+## Phase 4: Implement — TDD per task
+
+Execute the `/implement` workflow:
+
+1. Work through tasks in order
+2. For each task: Red → Green → Refactor
+3. Verify each task before moving to the next
+4. Run full test suite after all tasks complete
+
+### Gate: All tests passing
+
+```
+Phase 4 complete.
+  ✓ All tasks implemented (N/N)
+  ✓ Tests: N passing, 0 failures
+  ✓ Build: clean
+
+Proceeding to ship...
+```
+
+If tests fail, diagnose and fix. Do NOT proceed with failures.
+
+---
+
+## Phase 5: Ship — Commit, push, PR
+
+Execute the `/ship` workflow:
+
+1. Review all changes for unintentional additions
+2. Stage and commit using Conventional Commits
+3. Push to remote
+4. Create pull request via `gh pr create` linking the issue
+
+### Gate: PR created
+
+```
+Phase 5 complete.
+  ✓ Committed: <message>
+  ✓ Pushed to: feat/<number>-<name>
+  ✓ PR created: <URL>
+
+Issue #<number> will close automatically when the PR is merged.
+```
+
+---
+
+## Pipeline Controls
+
+At any point during the pipeline, the user can say:
+
+- **"skip to phase N"** — Jump to a specific phase (assumes prior phases are done)
+- **"redo phase N"** — Re-execute a specific phase with new input
+- **"stop"** — Halt the pipeline and save progress
+- **"status"** — Show current phase and progress
+
+---
+
+## When to use /sdd vs individual skills
+
+| Situation | Use |
+|-----------|-----|
+| New feature from scratch | `/sdd` |
+| Complex multi-file change | `/sdd` |
+| Legacy codebase, unclear domain | `/sdd` |
+| Quick bug fix | `/implement` directly |
+| Config change, dependency update | `/ship` directly |
+| Already have a spec from PM | Start at `/plan` |
+| Already have a plan, need tasks | Start at `/tasks` |
+
+---
+
+## Important constraints
+
+- **Never skip Phase 1 approval.** The spec is the contract.
+- **Never skip Phase 2 approval.** The plan encodes architectural decisions.
+- **Never ship with failing tests.** Phase 4 gate is non-negotiable.
+- **Each phase must complete before the next begins.** No partial transitions.
+- **Carry context between phases.** The spec, plan, tasks, issue number, and branch name persist through the pipeline.
