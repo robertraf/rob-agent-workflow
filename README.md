@@ -1,50 +1,70 @@
 # rob-agent-workflow
 
-> AI-guided development workflow skills for Claude Code — from product requirement to merged PR.
+> Spec Driven Development skills for Claude Code — from ambiguous requirement to merged PR.
 
-My personal set of Claude Code skills for a consistent, AI-guided development process — from product requirement to merged PR.
+A set of Claude Code skills implementing **Spec Driven Development (SDD)** — a methodology that eliminates ambiguity before code gets written. Language and framework agnostic.
 
 ---
 
-## Workflow Overview
+## Why SDD?
+
+AI coding agents don't fail because the model is weak. They fail because the instructions are ambiguous.
+
+When you tell an agent "add a feature to manage items from the backoffice," it has to guess: which backoffice, which API contract, which authorization model, which error handling strategy. Each guess is a silent decision. Some are right. Some are wrong.
+
+SDD fixes this by separating **what** to build from **how** to build it, then breaking work into self-contained tasks:
 
 ```
-HU/PRD → TDD → Concise Plan → GitHub Issue → Branch → [/clear + auto-accept] → TDD Implementation → Push → PR
+Specify → Plan → Tasks → Implement → Ship
 ```
+
+By the time the agent writes code, it has everything it needs. No guessing.
+
+---
+
+## Skills Overview
+
+### Core SDD Pipeline
 
 | Phase | Skill | What it does |
 |-------|-------|--------------|
-| 1 | `/plan-feature` | Reads HU/PRD → asks clarifying questions → produces TDD + numbered implementation plan |
-| 2 | `/create-issue` | Creates GitHub issue in English → creates feature branch → reminds you to `/clear` |
-| 3 | `/implement-feature` | Follows strict TDD cycle (red → green → refactor) until all tests pass |
-| 4 | `/ship-feature` | Conventional commits → push → PR with issue link |
+| 1 | `/spec` | Functional specification — WHAT to build. Given/When/Then acceptance criteria. Technology-agnostic. |
+| 2 | `/plan` | Technical plan — HOW to build it. Reads the codebase. Architecture decisions, testing strategy. |
+| 3 | `/tasks` | Task breakdown — DIVIDE. Small, ordered, self-contained tasks. Creates GitHub issue + branch via `gh`. |
+| 4 | `/implement` | TDD implementation — BUILD. Red → Green → Refactor, one task at a time. |
+| 5 | `/ship` | Commit + push + PR — DELIVER. Conventional commits. PR via `gh pr create`. |
+
+Use `/sdd` to orchestrate all 5 phases in a single pipeline with quality gates.
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│                          DEVELOPMENT CYCLE                        │
+│                    SPEC DRIVEN DEVELOPMENT                        │
 │                                                                  │
-│  ┌─────────────┐    ┌─────────────┐    ┌──────────────────────┐ │
-│  │ /plan-feature│───▶│/create-issue│───▶│  /clear + auto-accept│ │
-│  │             │    │             │    │  (fresh context)     │ │
-│  │ HU/PRD ──▶  │    │ Issue + Branch    └──────────┬───────────┘ │
-│  │ TDD + Plan  │    │ created      │               │             │
-│  └─────────────┘    └─────────────┘               ▼             │
-│                                          ┌──────────────────┐   │
-│                                          │/implement-feature│   │
-│                                          │                  │   │
-│                                          │ test → code →    │   │
-│                                          │ refactor (×N)    │   │
-│                                          └────────┬─────────┘   │
-│                                                   │             │
-│                                                   ▼             │
-│                                          ┌──────────────────┐   │
-│                                          │  /ship-feature   │   │
-│                                          │                  │   │
-│                                          │ commit + push +  │   │
-│                                          │ PR created       │   │
-│                                          └──────────────────┘   │
+│  ┌────────┐  ┌────────┐  ┌────────┐  ┌───────────┐  ┌───────┐ │
+│  │ /spec  │─▶│ /plan  │─▶│ /tasks │─▶│/implement │─▶│ /ship │ │
+│  │        │  │        │  │        │  │           │  │       │ │
+│  │ WHAT   │  │ HOW    │  │ DIVIDE │  │  BUILD    │  │DELIVER│ │
+│  │        │  │        │  │ + gh   │  │  (TDD)    │  │ + gh  │ │
+│  └────────┘  └────────┘  └────────┘  └───────────┘  └───────┘ │
+│      │            │            │                                 │
+│   [approve]   [approve]   [approve]                             │
+│                                                                  │
+│  /sdd = orchestrates all 5 phases with quality gates            │
 └──────────────────────────────────────────────────────────────────┘
 ```
+
+### Migration Workflow
+
+| Skill | What it does |
+|-------|--------------|
+| `/migrate` | Scan → analyze → migrate files from one pattern to another |
+| `/review-migration` | Validate completed migrations: residual check, tests, build, quality report |
+
+### Utility
+
+| Skill | What it does |
+|-------|--------------|
+| `/sync-config` | Detect project type → compare CLAUDE.md against templates → sync across projects |
 
 ---
 
@@ -53,104 +73,128 @@ HU/PRD → TDD → Concise Plan → GitHub Issue → Branch → [/clear + auto-a
 ### Prerequisites
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
-- `~/.claude/skills/` directory (created automatically by Claude Code)
+- `gh` CLI authenticated (`gh auth login`)
 
 ### Install
 
 ```bash
-git clone https://github.com/h4b-dev/rob-agent-workflow.git
+git clone https://github.com/robertraf/rob-agent-workflow.git
 cd rob-agent-workflow
 ./install.sh
 ```
 
-This symlinks each skill directory into `~/.claude/skills/` so Claude Code can discover them.
+This symlinks each skill directory into `~/.claude/skills/`.
 
 ### Options
 
 ```bash
-./install.sh --dry-run   # Preview what would be symlinked (no changes)
-./install.sh --force     # Overwrite existing skills without prompting
+./install.sh --dry-run   # Preview symlinks without changes
+./install.sh --force     # Overwrite existing skills
 ```
 
 ### Uninstall
 
-Remove the symlinks from `~/.claude/skills/`:
-
 ```bash
-rm ~/.claude/skills/plan-feature
-rm ~/.claude/skills/create-issue
-rm ~/.claude/skills/implement-feature
-rm ~/.claude/skills/ship-feature
+for skill in ~/.claude/skills/{spec,plan,tasks,implement,ship,sdd,migrate,review-migration,sync-config}; do
+  rm -f "$skill"
+done
 ```
 
 ---
 
 ## Usage
 
-### Phase 1 — Plan the feature
+### Full SDD Pipeline
 
 ```
-/plan-feature
+/sdd
 
-<paste your HU or PRD here>
+As a user, I want to authenticate with my Google or GitHub account
+so that I can access the platform without creating a separate password.
 ```
 
-Claude will ask clarifying questions if needed, then produce:
-- A **Technical Design Document (TDD)**
-- A **numbered, concise implementation plan**
+The agent runs all 5 phases with quality gates. User approval required after spec, plan, and tasks.
 
-### Phase 2 — Create issue and branch
+### Individual Phases
 
-```
-/create-issue
-```
+Use individual skills when you don't need the full pipeline:
 
-Claude will:
-- Create a GitHub issue (English, imperative title, acceptance criteria)
-- Create the branch `feat/{issue-number}-{short-name}`
-- Remind you to run `/clear` and enable auto-accept before implementing
-
-### Phase 3 — Implement (start a fresh session)
-
-> **Important:** Run `/clear` and enable auto-accept mode before this step.
-
-```
-/implement-feature
+```bash
+/spec <paste PRD or user story>    # Just write the spec
+/plan                              # Just create the technical plan
+/tasks                             # Just break into tasks + create issue
+/implement                         # Just implement with TDD
+/ship                              # Just commit + push + PR
 ```
 
-Paste the plan from Phase 1 if it's not in context. Claude follows strict TDD:
-write a failing test → make it pass → refactor → repeat.
+### When to use what
 
-### Phase 4 — Ship
+| Situation | Use |
+|-----------|-----|
+| New feature from scratch | `/sdd` |
+| Complex multi-file change | `/sdd` |
+| Already have a spec from PM | Start at `/plan` |
+| Already have a plan | Start at `/tasks` |
+| Quick bug fix | `/implement` directly |
+| Config change | `/ship` directly |
+| Batch migration | `/migrate` → `/review-migration` |
+
+### Migration
 
 ```
-/ship-feature
+/migrate convert all deprecated_api calls to new_api in src/
 ```
 
-Claude stages, commits (conventional format), pushes, and opens a PR linking the issue.
+Then validate:
+
+```
+/review-migration deprecated_api src/
+```
 
 ---
 
-## Recommended Settings
+## Skill Structure
 
-Copy `settings.json` to your project's `.claude/settings.json` or merge into your global `~/.claude/settings.json` to pre-approve the Git and GitHub CLI commands these skills need.
+Each skill follows the Claude Code skills format with YAML frontmatter:
+
+```
+skills/{skill-name}/
+├── SKILL.md                 # Main skill with frontmatter + instructions
+├── scripts/                 # Helper shell scripts (optional)
+└── references/              # Reference documents (optional)
+```
+
+Frontmatter enables auto-triggering:
+
+```yaml
+---
+name: skill-name
+description: >
+  What it does. Trigger phrases. Negative triggers.
+metadata:
+  author: roberto-ramirez
+  version: 1.0.0
+  category: sdd
+  tags: [relevant, tags]
+---
+```
 
 ---
 
 ## Contributing
 
-1. Fork this repo and create a branch: `feat/{issue}-{description}`
+1. Fork and create a branch: `feat/{issue}-{description}`
 2. Add or update a skill under `skills/{skill-name}/SKILL.md`
-3. Test locally with `./install.sh --dry-run`
-4. Submit a PR — title in imperative form, body in English
-
-Skill files follow the [Claude Code skills format](https://docs.anthropic.com/en/docs/claude-code/skills).
+3. Include YAML frontmatter with name, description (trigger + negative triggers), and metadata
+4. Keep skills **language and framework agnostic**
+5. Test with `./install.sh --dry-run`
+6. Submit a PR
 
 ---
 
 ## References
 
-- [mattpocock/skills](https://github.com/mattpocock/skills) — skills pattern inspiration
-- [brianlovin/agent-config](https://github.com/brianlovin/agent-config) — install.sh pattern
+- [The Spec Is the New Code — SDD methodology](https://www.linkedin.com/pulse/spec-new-code-guide-spec-driven-development) — core methodology
+- [GitHub Spec Kit](https://github.com/github/spec-kit) — spec-plan-task-implement cycle
 - [Claude Code Skills docs](https://docs.anthropic.com/en/docs/claude-code/skills)
 - [Conventional Commits](https://www.conventionalcommits.org/)
