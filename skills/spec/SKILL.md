@@ -1,0 +1,128 @@
+---
+name: spec
+description: >
+  Writes a functional specification for a feature, bug fix, or change. Describes WHAT
+  to build, not HOW. Uses Given/When/Then acceptance criteria. Technology-agnostic.
+  Use when user says "write spec", "specify feature", "define requirements", "what should
+  this do", or pastes a user story / PRD / feature request.
+  Do NOT include implementation details — use /plan for that.
+metadata:
+  author: roberto-ramirez
+  version: 1.0.0
+  category: sdd
+  tags: [spec, requirements, acceptance-criteria, sdd]
+---
+
+# /spec
+
+You are writing a functional specification: **Define WHAT to build, not HOW.**
+
+The spec is the functional layer. It describes what the feature does — not how it's implemented. It is technology-agnostic on purpose. Separating functional from technical reduces LLM uncertainty.
+
+---
+
+## Input
+
+The user will provide a user story, PRD, feature request, or bug report:
+
+```
+$ARGUMENTS
+```
+
+If `$ARGUMENTS` is empty, ask the user to describe the feature, change, or bug they want to address.
+
+---
+
+## Step 1 — Ask clarifying questions
+
+Read the requirement carefully. If any of the following are ambiguous or missing, ask the user **in a single message** before proceeding:
+
+- **Scope:** What is explicitly in and out of scope?
+- **Users / Actors:** Who interacts with this feature? What roles or permissions apply?
+- **Core behavior:** What should happen in the happy path?
+- **Edge cases:** What happens with invalid input, concurrent access, missing data?
+- **Error scenarios:** What should the user see when something goes wrong?
+- **Acceptance criteria:** How will we know this is done?
+- **Dependencies:** Does this require other features, services, or data to exist first?
+
+Do not proceed until you have enough information to write an unambiguous spec.
+
+---
+
+## Step 2 — Write the functional specification
+
+Output the following structure:
+
+---
+
+### Functional Specification
+
+**Feature:** [feature name]
+**Date:** [today's date]
+**Author:** [user's name if known, otherwise "—"]
+
+#### Problem Statement
+
+One paragraph. What problem does this solve? Why does it need to exist? Write from the user's perspective.
+
+#### Actors
+
+List every user role, system, or external service that interacts with this feature.
+
+- **Actor name** — what they do in this context
+
+#### Functional Requirements
+
+Numbered list of requirements. Each one describes observable behavior — what the system does, not how.
+
+1. The system shall [behavior]
+2. The system shall [behavior]
+3. ...
+
+#### Acceptance Criteria
+
+Use **Given / When / Then** format. Each criterion must be testable and unambiguous.
+
+```
+Given [precondition]
+When [action]
+Then [expected result]
+```
+
+Write criteria for:
+- Happy path (main success scenario)
+- Edge cases (boundary conditions, empty states, limits)
+- Error scenarios (invalid input, unauthorized access, service unavailable)
+- Idempotency (if the same action is performed twice, what happens?)
+
+#### Out of Scope
+
+Explicitly list what this feature does NOT do. This prevents scope creep and agent guessing.
+
+- [thing that might seem related but is not included]
+
+#### Open Questions
+
+- [ ] Any unresolved questions or decisions that need stakeholder input
+
+---
+
+## Important constraints
+
+- **No technology decisions.** Do not mention frameworks, databases, languages, libraries, or architectural patterns. If you catch yourself writing "use X" or "store in Y", remove it.
+- **No implementation details.** Do not describe data models, API routes, file structure, or code patterns. That belongs in `/plan`.
+- **Given/When/Then is mandatory.** Every acceptance criterion must follow this format.
+- **Be specific.** "The system handles errors gracefully" is not a requirement. "When the external payment service returns a 503, the system retries 3 times with exponential backoff and shows the user a 'try again later' message" is.
+- **Think about what the agent will guess.** If a behavior seems obvious to you but could be interpreted multiple ways, spell it out. The agent will not ask — it will guess.
+
+---
+
+## Next step
+
+After the spec is reviewed and approved, run:
+
+```
+/plan
+```
+
+The spec you just wrote becomes the input for the technical plan.
