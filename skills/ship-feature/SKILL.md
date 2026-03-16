@@ -1,3 +1,17 @@
+---
+name: ship-feature
+description: >
+  Commits, pushes, and opens a pull request for a completed feature implementation.
+  Uses Conventional Commits format. Use when user says "ship feature", "create PR",
+  "open pull request", "push and PR", "ship it", or after running /implement-feature.
+  All tests must be passing before shipping. Integrates /simplify as pre-commit review.
+metadata:
+  author: roberto-ramirez
+  version: 2.0.0
+  category: workflow-automation
+  tags: [git, pr, github, conventional-commits, shipping]
+---
+
 # /ship-feature
 
 You are executing Phase 4 of the h4b-dev development workflow: **Commit, push, and open a pull request.**

@@ -1,3 +1,17 @@
+---
+name: plan-feature
+description: >
+  Analyzes a user story or PRD and produces a Technical Design Document (TDD) with
+  implementation plan. Use when user says "plan feature", "analyze this story",
+  "create TDD", "design this feature", or pastes a user story / PRD.
+  Do NOT use for bug fixes or small changes.
+metadata:
+  author: roberto-ramirez
+  version: 2.0.0
+  category: workflow-automation
+  tags: [planning, tdd, architecture, design]
+---
+
 # /plan-feature
 
 You are starting Phase 1 of the h4b-dev development workflow: **Analyze the requirement and produce a TDD + implementation plan.**

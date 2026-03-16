@@ -1,3 +1,17 @@
+---
+name: create-issue
+description: >
+  Creates a GitHub issue and feature branch from a TDD and implementation plan.
+  Use when user says "create issue", "open issue", "create ticket", "make GitHub issue",
+  or after running /plan-feature. Requires a TDD and plan in context, gh CLI authenticated.
+  Do NOT use for issues unrelated to a planned feature.
+metadata:
+  author: roberto-ramirez
+  version: 2.0.0
+  category: workflow-automation
+  tags: [github, issue, branch, workflow]
+---
+
 # /create-issue
 
 You are executing Phase 2 of the h4b-dev development workflow: **Create a GitHub issue and feature branch from the current plan.**

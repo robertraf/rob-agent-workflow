@@ -1,3 +1,17 @@
+---
+name: implement-feature
+description: >
+  Implements a feature using strict Test-Driven Development (Red-Green-Refactor).
+  Use when user says "implement feature", "start coding", "begin implementation",
+  "TDD this", or after running /create-issue. Requires an implementation plan in context
+  and an active feature branch. Do NOT use without a plan — run /plan-feature first.
+metadata:
+  author: roberto-ramirez
+  version: 2.0.0
+  category: workflow-automation
+  tags: [implementation, tdd, testing, development]
+---
+
 # /implement-feature
 
 You are executing Phase 3 of the h4b-dev development workflow: **Implement the feature using strict Test-Driven Development.**
