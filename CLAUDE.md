@@ -21,6 +21,11 @@ A collection of skills that implement a complete AI-assisted development cycle b
 /migrate → /review-migration
 ```
 
+**Agent teams (parallel work):**
+```
+/team-review → /team-implement → /team-debug
+```
+
 **Utility:**
 ```
 /sync-config — Sync CLAUDE.md across similar projects
@@ -50,12 +55,16 @@ Orchestrated: `/sdd` runs all phases with quality gates. See `.claude/rules/sdd-
 | `/migrate` | Batch pattern migration |
 | `/review-migration` | Validate completed migrations |
 | `/sync-config` | Sync CLAUDE.md across projects |
+| `/team-review` | Parallel multi-perspective code review via agent teams |
+| `/team-implement` | Parallel task implementation via agent teams |
+| `/team-debug` | Competing-hypothesis debugging via agent teams |
 
 ## Key conventions
 
 - Skills live in `skills/{name}/SKILL.md` with YAML frontmatter. See `.claude/rules/skill-conventions.md`.
 - Git: conventional commits, `feat/{issue}-{description}` branches. See `.claude/rules/git-conventions.md`.
 - Agents: `spec-reviewer`, `plan-reviewer` for quality gates.
+- Agent teams: enabled via `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`. See `.claude/rules/agent-teams.md`.
 
 ## Session management
 
@@ -63,6 +72,7 @@ Orchestrated: `/sdd` runs all phases with quality gates. See `.claude/rules/sdd-
 - Use `Esc Esc` or `/rewind` to undo when the agent goes off-track.
 - Use `/rename` for important sessions, `/resume` to continue later.
 - Use subagents to offload review and keep main context clean.
+- Use agent teams (`/team-*`) for parallel work that benefits from inter-agent collaboration.
 - Break tasks small enough to complete in under 50% context usage.
 - Use `/sandbox` to reduce permission prompts during development.
 
