@@ -32,25 +32,26 @@ By the time the agent writes code, it has everything it needs. No guessing.
 | 2 | `/plan` | Technical plan — HOW to build it. Reads the codebase. Architecture decisions, testing strategy. |
 | 3 | `/tasks` | Task breakdown — DIVIDE. Small, ordered, self-contained tasks. Creates GitHub issue + branch via `gh`. |
 | 4 | `/implement` | TDD implementation — BUILD. Red → Green → Refactor, one task at a time. |
-| 5 | `/ship` | Commit + push + PR — DELIVER. Conventional commits. PR via `gh pr create`. |
+| 5 | `/review` | Code review — CHECK. Bugs, security, performance, conventions before shipping. |
+| 6 | `/ship` | Commit + push + PR — DELIVER. Conventional commits. PR via `gh pr create`. |
 
-Use `/sdd` to orchestrate all 5 phases in a single pipeline with quality gates.
+Use `/sdd` to orchestrate all 6 phases in a single pipeline with quality gates.
 
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│                    SPEC DRIVEN DEVELOPMENT                        │
-│                                                                  │
-│  ┌────────┐  ┌────────┐  ┌────────┐  ┌───────────┐  ┌───────┐ │
-│  │ /spec  │─▶│ /plan  │─▶│ /tasks │─▶│/implement │─▶│ /ship │ │
-│  │        │  │        │  │        │  │           │  │       │ │
-│  │ WHAT   │  │ HOW    │  │ DIVIDE │  │  BUILD    │  │DELIVER│ │
-│  │        │  │        │  │ + gh   │  │  (TDD)    │  │ + gh  │ │
-│  └────────┘  └────────┘  └────────┘  └───────────┘  └───────┘ │
-│      │            │            │                                 │
-│   [approve]   [approve]   [approve]                             │
-│                                                                  │
-│  /sdd = orchestrates all 5 phases with quality gates            │
-└──────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                           SPEC DRIVEN DEVELOPMENT                                │
+│                                                                                  │
+│  ┌────────┐  ┌────────┐  ┌────────┐  ┌───────────┐  ┌────────┐  ┌───────┐     │
+│  │ /spec  │─▶│ /plan  │─▶│ /tasks │─▶│/implement │─▶│/review │─▶│ /ship │     │
+│  │        │  │        │  │        │  │           │  │        │  │       │     │
+│  │ WHAT   │  │ HOW    │  │ DIVIDE │  │  BUILD    │  │ CHECK  │  │DELIVER│     │
+│  │        │  │        │  │ + gh   │  │  (TDD)    │  │        │  │ + gh  │     │
+│  └────────┘  └────────┘  └────────┘  └───────────┘  └────────┘  └───────┘     │
+│      │            │            │                                                 │
+│   [approve]   [approve]   [approve]                                             │
+│                                                                                  │
+│  /sdd = orchestrates all 6 phases with quality gates                            │
+└──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Migration Workflow
@@ -113,7 +114,7 @@ As a user, I want to authenticate with my Google or GitHub account
 so that I can access the platform without creating a separate password.
 ```
 
-The agent runs all 5 phases with quality gates. User approval required after spec, plan, and tasks.
+The agent runs all 6 phases with quality gates. User approval required after spec, plan, and tasks.
 
 ### Individual Phases
 
@@ -124,6 +125,7 @@ Use individual skills when you don't need the full pipeline:
 /plan                              # Just create the technical plan
 /tasks                             # Just break into tasks + create issue
 /implement                         # Just implement with TDD
+/review                            # Just review code before shipping
 /ship                              # Just commit + push + PR
 ```
 
@@ -135,8 +137,9 @@ Use individual skills when you don't need the full pipeline:
 | Complex multi-file change | `/sdd` |
 | Already have a spec from PM | Start at `/plan` |
 | Already have a plan | Start at `/tasks` |
-| Quick bug fix | `/implement` directly |
+| Quick bug fix | `/implement` → `/review` |
 | Config change | `/ship` directly |
+| Pre-ship sanity check | `/review` directly |
 | Batch migration | `/migrate` → `/review-migration` |
 
 ### Migration

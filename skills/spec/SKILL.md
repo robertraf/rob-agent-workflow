@@ -35,9 +35,17 @@ If `$ARGUMENTS` is empty, ask the user to describe the feature, change, or bug t
 
 ---
 
-## Step 1 — Ask clarifying questions
+## Step 1 — Interview the user
 
-Read the requirement carefully. If any of the following are ambiguous or missing, ask the user **in a single message** before proceeding:
+Do not guess. Interview the user to eliminate ambiguity before writing anything.
+
+**If `$ARGUMENTS` provides only a brief description or user story**, use this interview approach:
+
+1. Read any existing related code using Glob and Grep to understand the current system.
+2. Ask the user **focused questions in a single message** covering the gaps below.
+3. Wait for answers before proceeding to Step 2.
+
+**Questions to cover** (skip any the user already answered):
 
 - **Scope:** What is explicitly in and out of scope?
 - **Users / Actors:** Who interacts with this feature? What roles or permissions apply?
@@ -46,6 +54,8 @@ Read the requirement carefully. If any of the following are ambiguous or missing
 - **Error scenarios:** What should the user see when something goes wrong?
 - **Acceptance criteria:** How will we know this is done?
 - **Dependencies:** Does this require other features, services, or data to exist first?
+
+**If `$ARGUMENTS` is detailed enough** (contains clear scope, actors, behavior, and acceptance criteria), you may skip the interview and proceed directly to Step 2. State what you're assuming so the user can correct you.
 
 Do not proceed until you have enough information to write an unambiguous spec.
 

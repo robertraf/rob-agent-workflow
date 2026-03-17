@@ -1,0 +1,119 @@
+---
+name: review
+description: >
+  Reviews code changes before shipping. Checks for bugs, security issues, performance
+  problems, test coverage gaps, and adherence to project conventions. Use when user says
+  "review code", "review changes", "check my code", "code review", "review before PR",
+  or between /implement and /ship.
+  Do NOT use for spec review (use spec-reviewer agent) or plan review (use plan-reviewer agent).
+allowed-tools: Read, Glob, Grep, Bash
+argument-hint: "[optional: file path or branch to review]"
+metadata:
+  author: roberto-ramirez
+  version: 1.0.0
+  category: sdd
+  tags: [review, code-review, quality, security, sdd]
+---
+
+# /review
+
+You are reviewing code changes: **Find bugs, security issues, and quality problems before they ship.**
+
+---
+
+## Input
+
+```
+$ARGUMENTS
+```
+
+If `$ARGUMENTS` specifies a file or branch, review only those changes. Otherwise, review all uncommitted changes.
+
+---
+
+## Step 1 — Gather changes
+
+```bash
+git diff
+git diff --staged
+git status
+```
+
+If reviewing a branch against main:
+
+```bash
+git diff main...HEAD
+git log main..HEAD --oneline
+```
+
+Read every changed file in full to understand context, not just the diff.
+
+---
+
+## Step 2 — Review checklist
+
+For each changed file, check:
+
+### Correctness
+- Does the logic match the intended behavior?
+- Are there off-by-one errors, null/undefined access, or race conditions?
+- Are error paths handled, not just happy paths?
+
+### Security
+- Input validation: is user input sanitized before use?
+- No secrets, tokens, or credentials in code or config
+- No SQL injection, XSS, command injection, or path traversal
+- Auth/authz checks in place where needed
+
+### Performance
+- No N+1 queries or unbounded loops
+- No unnecessary allocations in hot paths
+- Are there missing indexes for new queries?
+
+### Tests
+- Are new behaviors covered by tests?
+- Do tests verify edge cases and error paths, not just happy path?
+- Are tests deterministic (no flaky timing, no test interdependence)?
+
+### Conventions
+- Follows existing project patterns (naming, structure, error handling)
+- No debug code left behind (console.log, print, debugger, TODO/FIXME)
+- No commented-out code
+- No unrelated changes bundled in
+
+---
+
+## Step 3 — Produce the review
+
+Output the following structure:
+
+### Code Review
+
+**Scope:** [files reviewed]
+**Verdict:** Clean / Minor Issues / Needs Changes / Blocking Issues
+
+#### Issues Found
+
+Numbered list, each with:
+- **Severity**: Blocking / Major / Minor / Nit
+- **File**: `path/to/file:line`
+- **Problem**: What's wrong
+- **Fix**: How to fix it
+
+#### What Looks Good
+
+Brief list of things done well. Positive reinforcement for good patterns.
+
+#### Summary
+
+One paragraph: overall assessment and recommendation (ship as-is, fix and ship, or rework needed).
+
+---
+
+## Important constraints
+
+- **Read the full file, not just the diff.** Bugs often hide in context around the change.
+- **Be specific.** "This could be a security issue" is not useful. "Line 42: user input is passed directly to `exec()` — use a whitelist or parameterized command instead" is.
+- **Don't nitpick style** unless it violates project conventions. Focus on bugs, security, and correctness.
+- **Flag blocking issues clearly.** If something must be fixed before shipping, say so unambiguously.
+- **Run tests if possible.** If the project has a test command, run it and report results.
