@@ -154,6 +154,22 @@ If any tests are red, **do not report success.** Diagnose and fix.
 4. **If a test is unexpectedly hard to write**, that's a signal the design is wrong — reconsider before forcing it.
 5. **Never comment out a failing test.** Never write empty test bodies. Never mark a test as skipped.
 
+For a detailed TDD reference including anti-patterns and troubleshooting, read `references/tdd-guide.md` in this skill's directory.
+
+---
+
+## Gotchas
+
+These are common failure modes during implementation. Watch for them:
+
+- **Writing production code first, then backfilling tests.** This is the most common TDD violation. If you catch yourself writing a function and then writing a test that calls it, you've inverted the cycle. Delete the production code, write the test, watch it fail, then implement.
+- **Tests that always pass.** If your test passes on the first run without any production code, the test is wrong. It's either testing nothing (empty assertion), testing a tautology, or testing existing behavior that isn't the new behavior you're implementing.
+- **Gold-plating during Green.** The Green step means write the MINIMUM code to make the test pass. If you're adding error handling, validation, or edge cases that no test requires yet, stop. Write a test for that behavior first.
+- **Skipping Refactor because "it looks fine."** Even if it looks fine, take 10 seconds to consider: is there duplication? Is a name unclear? Could a conditional be simplified? The Refactor step is where design emerges.
+- **Testing implementation details.** "Assert that `processPayment` calls `validateCard` internally" couples the test to the implementation. Test the observable behavior: "Given a valid card, when processing payment, then the charge succeeds."
+- **Running tests in your head instead of actually running them.** Claude sometimes claims "the test would fail because..." without executing the test command. Always run the actual test command — the real output often surprises you.
+- **Commenting out or skipping a failing test to "come back to it later."** There is no later. Fix it now or revert. A skipped test is a hidden bug.
+
 ---
 
 ## What to do when stuck

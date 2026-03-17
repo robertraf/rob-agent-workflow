@@ -138,6 +138,18 @@ Migration Report: [source] → [target]
 
 ---
 
+## Gotchas
+
+These are common failure modes during batch migrations. Watch for them:
+
+- **Find-and-replace mindset.** Claude treats migration as a text substitution. But `OldClass.method()` might be called with different argument patterns in different files. Read each file — the old pattern may be used in subtly different ways that require different transformations.
+- **Breaking the dependency graph.** Migrating a leaf file before the shared utility it depends on means the leaf file references the new pattern but the utility still exports the old one. Always migrate dependencies first.
+- **Forgetting transitive references.** You migrated `import { OldName }` to `import { NewName }` but didn't check re-exports, type references, or string literals that reference the old name (e.g., in error messages, logging, or serialization).
+- **Not committing incrementally.** If you migrate 30 files and something breaks at file 25, reverting means losing files 1-24. Commit every 5 files so you can revert a small batch.
+- **Declaring victory with residual patterns.** Running `grep` for the exact old pattern but missing variations (e.g., aliased imports, dynamic references, comments that document the old API). Cast a wider net in the residual check.
+
+---
+
 ## Important constraints
 
 - **Never skip verification.** Every file must be clean of the old pattern before moving on.

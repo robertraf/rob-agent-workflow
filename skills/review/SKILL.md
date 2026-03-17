@@ -33,6 +33,16 @@ If `$ARGUMENTS` specifies a file or branch, review only those changes. Otherwise
 
 ## Step 1 — Gather changes
 
+Use the helper script to collect review data in one pass:
+
+```bash
+./skills/review/scripts/gather-changes.sh [base-branch]
+```
+
+This collects: changed files, working tree status, debug statements, TODO/FIXME, possible secrets, and commit log. Review the output before proceeding.
+
+If the script is not available, gather manually:
+
 ```bash
 git diff
 git diff --staged
@@ -107,6 +117,19 @@ Brief list of things done well. Positive reinforcement for good patterns.
 #### Summary
 
 One paragraph: overall assessment and recommendation (ship as-is, fix and ship, or rework needed).
+
+---
+
+## Gotchas
+
+These are common failure modes during code review. Watch for them:
+
+- **Rubber-stamping.** Claude tends to be too positive, writing "Looks great!" reviews with no real findings. If you review 500 lines and find zero issues, you probably missed something. Push harder on security and edge cases.
+- **Only reading the diff.** The diff shows what changed, not what it interacts with. If a new function calls an existing function, read that existing function too. Bugs often live at the boundary between new and old code.
+- **Style nitpicking over substance.** Spending review tokens on "consider renaming this variable" while missing that the function doesn't handle null input is a misallocation. Prioritize: security > correctness > performance > conventions > style.
+- **False positive blocking issues.** Marking something as "Blocking" when it's actually a preference or theoretical concern erodes trust. Reserve "Blocking" for things that will cause bugs, security holes, or data loss in production.
+- **Missing the security forest for the trees.** Claude often checks individual lines for injection but misses auth/authz gaps: "this endpoint is accessible without authentication" or "this query returns data from other tenants."
+- **Not running the tests.** A review that says "tests look correct" without actually running them is incomplete. Run them — sometimes tests that look correct fail for environment or dependency reasons.
 
 ---
 

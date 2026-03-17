@@ -166,6 +166,18 @@ Ask all reviewers to shut down, then clean up the team.
 
 ---
 
+## Gotchas
+
+These are common failure modes during team reviews. Watch for them:
+
+- **Reviewers editing code.** Reviewers report findings — they do NOT fix code. If a reviewer starts writing patches, redirect them. The fix happens after the review.
+- **Duplicate findings inflating severity.** Two reviewers flag the same null check. The lead merges them into one finding — don't count it twice when assessing overall severity.
+- **Reviewers rubber-stamping their domain.** A security reviewer that says "no security issues found" in 300 lines of user-input handling is not doing their job. Push reviewers to dig deeper when their initial pass is clean.
+- **Too many teammates for small changes.** Spawning 5 reviewers for a 50-line change wastes tokens and produces thin findings. 3 is usually enough; 5 only for large or security-critical PRs.
+- **Forgetting to clean up the team.** Orphaned teammates consume resources. Always shut down all teammates and clean up after synthesizing the report.
+
+---
+
 ## Important constraints
 
 - **Read the full file, not just the diff.** Every reviewer must understand context.
