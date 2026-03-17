@@ -186,3 +186,30 @@ These are common failure modes when shipping. Watch for them:
 - **Never use `--no-verify`** to skip pre-commit hooks. Fix the issue instead.
 - **Never `git add .` or `git add -A`** without reviewing what's being staged.
 - **One PR per feature/issue.** Don't bundle unrelated changes.
+
+---
+
+## On-demand hook
+
+This skill includes a PreToolUse hook script that blocks dangerous git operations:
+
+```
+scripts/block-dangerous-git.sh
+```
+
+Blocks: `git push --force`, `git reset --hard`, `git add .`, `--no-verify`.
+
+To activate it project-wide, add to your `settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": ["skills/ship/scripts/block-dangerous-git.sh"]
+      }
+    ]
+  }
+}
+```
