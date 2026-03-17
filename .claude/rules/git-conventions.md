@@ -1,5 +1,5 @@
 ---
-globs: **
+globs: "**"
 ---
 
 # Git and PR Conventions
