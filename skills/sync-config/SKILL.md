@@ -5,6 +5,7 @@ description: >
   project type, compares against templates, and propagates updates. Use when user says
   "sync configs", "update CLAUDE.md across projects", "standardize configs", or
   "check config consistency".
+argument-hint: "[target project path]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0

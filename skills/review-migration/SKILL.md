@@ -5,6 +5,7 @@ description: >
   residual old patterns, runs tests, verifies build, and generates a quality report.
   Use when user says "review migration", "validate migration", "check migration status",
   "verify batch changes", or after running /migrate.
+argument-hint: "[migration to validate]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0

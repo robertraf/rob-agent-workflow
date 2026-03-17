@@ -5,6 +5,8 @@ description: >
   format and gh CLI for PR creation. Use when user says "ship", "create PR", "open pull
   request", "push", "ship it", "commit and PR", or after running /implement.
   All tests must be passing before shipping.
+allowed-tools: Read, Glob, Grep, Bash, Edit
+argument-hint: "[optional: commit scope]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0

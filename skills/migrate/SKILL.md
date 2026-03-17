@@ -5,6 +5,7 @@ description: >
   agnostic. Use when user says "migrate files", "batch migration", "convert all files
   from X to Y", "replace pattern across files", "mass refactor", or "migrate codebase".
   Do NOT use for single-file changes or non-migration refactors.
+argument-hint: "[source pattern → target pattern]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0

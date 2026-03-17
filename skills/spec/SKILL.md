@@ -6,6 +6,8 @@ description: >
   Use when user says "write spec", "specify feature", "define requirements", "what should
   this do", or pastes a user story / PRD / feature request.
   Do NOT include implementation details — use /plan for that.
+allowed-tools: Read, Glob, Grep
+argument-hint: "[feature description or user story]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0
