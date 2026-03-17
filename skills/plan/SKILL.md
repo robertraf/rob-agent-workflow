@@ -111,6 +111,7 @@ Define what must be tested and how:
 - **Don't repeat the spec.** The plan assumes the reader has the spec. Focus on technical decisions, not functional descriptions.
 - **Be specific about locations.** "Add a new service" is too vague. "Create `src/services/payment-processor.ts` following the pattern in `src/services/order-processor.ts`" is useful.
 - **Reference existing conventions.** If the project uses a specific testing library, pattern, or folder structure, name it.
+- **Use extended thinking for complex decisions.** When the architecture involves trade-offs between multiple valid approaches, use high-effort reasoning to evaluate each option before committing.
 
 ---
 

@@ -21,6 +21,8 @@
     "deny": [
       "Bash(rm -rf *)",
       "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(git rebase -i *)",
       "Read(.env)",
       "Read(./secrets/**)"
     ],
@@ -38,6 +40,6 @@
     "prs": true
   },
   "env": {
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80"
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"
   }
 }

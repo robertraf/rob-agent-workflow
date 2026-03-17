@@ -2,10 +2,10 @@
 name: sdd
 description: >
   Orchestrates the complete Spec Driven Development pipeline: spec -> plan -> tasks ->
-  implement -> ship. Use when user says "new feature", "full development cycle", "sdd",
-  "build this end to end", "start feature", or provides a user story / PRD to implement
-  from scratch. Do NOT use for quick fixes or single-file changes — use individual
-  phase skills instead.
+  implement -> review -> ship. Use when user says "new feature", "full development cycle",
+  "sdd", "build this end to end", "start feature", or provides a user story / PRD to
+  implement from scratch. Do NOT use for quick fixes or single-file changes — use
+  individual phase skills instead.
 argument-hint: "[feature description or user story]"
 metadata:
   author: roberto-ramirez
@@ -19,7 +19,7 @@ metadata:
 You are orchestrating the complete Spec Driven Development pipeline:
 
 ```
-/spec → /plan → /tasks → /implement → /ship
+/spec → /plan → /tasks → /implement → /review → /ship
 ```
 
 Each phase reduces ambiguity. By the time you start writing code, you have everything you need: what the feature does, how it integrates, what the edge cases are, what the tests should verify, and what architecture to follow.
@@ -140,7 +140,29 @@ If tests fail, diagnose and fix. Do NOT proceed with failures.
 
 ---
 
-## Phase 5: Ship — Commit, push, PR
+## Phase 5: Review — Code review before shipping
+
+Execute the `/review` workflow:
+
+1. Review all changes for bugs, security issues, performance problems
+2. Check test coverage gaps and convention adherence
+3. Fix any blocking or major issues found
+
+### Gate: Clean review
+
+```
+Phase 5 complete.
+  ✓ Review: Clean (or Minor Issues only)
+  ✓ All blocking issues resolved
+
+Proceeding to ship...
+```
+
+If blocking issues are found, fix them and re-review. Do NOT proceed with blocking issues.
+
+---
+
+## Phase 6: Ship — Commit, push, PR
 
 Execute the `/ship` workflow:
 
@@ -152,7 +174,7 @@ Execute the `/ship` workflow:
 ### Gate: PR created
 
 ```
-Phase 5 complete.
+Phase 6 complete.
   ✓ Committed: <message>
   ✓ Pushed to: feat/<number>-<name>
   ✓ PR created: <URL>
@@ -192,5 +214,6 @@ At any point during the pipeline, the user can say:
 - **Never skip Phase 1 approval.** The spec is the contract.
 - **Never skip Phase 2 approval.** The plan encodes architectural decisions.
 - **Never ship with failing tests.** Phase 4 gate is non-negotiable.
+- **Never skip code review.** Phase 5 catches bugs and security issues before they ship.
 - **Each phase must complete before the next begins.** No partial transitions.
 - **Carry context between phases.** The spec, plan, tasks, issue number, and branch name persist through the pipeline.
