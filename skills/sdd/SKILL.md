@@ -6,6 +6,7 @@ description: >
   "build this end to end", "start feature", or provides a user story / PRD to implement
   from scratch. Do NOT use for quick fixes or single-file changes — use individual
   phase skills instead.
+argument-hint: "[feature description or user story]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0

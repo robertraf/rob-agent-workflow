@@ -6,6 +6,7 @@ description: >
   Use when user says "implement", "start coding", "begin implementation", "TDD this",
   "build it", or after running /tasks.
   Requires a task list in context and an active feature branch.
+argument-hint: "[task list or task number]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0

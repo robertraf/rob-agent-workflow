@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/settings.schema.json",
   "permissions": {
     "allow": [
       "Bash(gh issue:*)",
@@ -11,7 +12,32 @@
       "Bash(dotnet test:*)",
       "Bash(dotnet build:*)",
       "Bash(bun test:*)",
-      "Bash(bun run:*)"
+      "Bash(bun run:*)",
+      "Edit(*)",
+      "Write(*)",
+      "WebFetch(domain:*)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Read(.env)",
+      "Read(./secrets/**)"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(git reset *)",
+      "Bash(docker *)",
+      "Bash(curl *)",
+      "Bash(kill *)"
     ]
+  },
+  "respectGitignore": true,
+  "attribution": {
+    "commits": true,
+    "prs": true
+  },
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80"
   }
 }

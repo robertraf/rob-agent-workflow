@@ -45,22 +45,6 @@ The core insight: AI coding agents fail because instructions are ambiguous, not 
 - Skills should be self-contained: clear instructions, no assumed external context.
 - YAML frontmatter enables auto-triggering based on user intent.
 
-## Conventions when editing skills
-
-- **Language:** All skill content must be in English.
-- **Tone:** Direct and imperative. No fluff.
-- **Framework agnostic:** Skills must NOT reference specific languages or frameworks. They adapt to whatever project they run in.
-- **TDD first:** `/implement` must enforce test-before-code strictly.
-- **Conventional commits:** `/ship` must use the conventional commit format.
-- **GitHub CLI:** Use `gh` for all GitHub operations (issues, PRs).
-
-## Conventions for frontmatter
-
-Every SKILL.md must have YAML frontmatter with:
-- `name`: kebab-case skill name
-- `description`: Multi-line description including trigger phrases and negative triggers
-- `metadata`: author, version, category, tags
-
 ## Repository structure
 
 ```
@@ -68,15 +52,20 @@ rob-agent-workflow/
 ├── README.md
 ├── install.sh
 ├── settings.json
+├── .mcp.json
 ├── CLAUDE.md
+├── .claude/rules/                              # Modular context rules
+│   ├── skill-conventions.md                    # Rules for SKILL.md files
+│   ├── sdd-workflow.md                         # SDD phase gate rules
+│   └── git-conventions.md                      # Branch/commit/PR rules
 ├── skills/
-│   ├── spec/SKILL.md                          # Phase 1: Functional spec
-│   ├── plan/SKILL.md                          # Phase 2: Technical plan
-│   ├── tasks/SKILL.md                         # Phase 3: Task breakdown + gh issue
-│   ├── implement/SKILL.md                     # Phase 4: TDD implementation
-│   ├── ship/SKILL.md                          # Phase 5: Commit + push + gh pr
+│   ├── spec/SKILL.md                           # Phase 1: Functional spec
+│   ├── plan/SKILL.md                           # Phase 2: Technical plan
+│   ├── tasks/SKILL.md                          # Phase 3: Task breakdown + gh issue
+│   ├── implement/SKILL.md                      # Phase 4: TDD implementation
+│   ├── ship/SKILL.md                           # Phase 5: Commit + push + gh pr
 │   ├── sdd/
-│   │   ├── SKILL.md                           # Full pipeline orchestrator
+│   │   ├── SKILL.md                            # Full pipeline orchestrator
 │   │   └── references/sdd-methodology.md
 │   ├── migrate/
 │   │   ├── SKILL.md
@@ -85,7 +74,9 @@ rob-agent-workflow/
 │   │   ├── SKILL.md
 │   │   └── scripts/check-residual-patterns.sh
 │   └── sync-config/SKILL.md
-└── agents/                                    # Reserved for future agents
+└── agents/
+    ├── spec-reviewer.md                        # Reviews specs for quality gates
+    └── plan-reviewer.md                        # Reviews plans against codebase
 ```
 
 ## Testing changes locally
@@ -95,8 +86,16 @@ rob-agent-workflow/
 ./install.sh --force     # reinstall all skills
 ```
 
-## Branch and PR conventions
+## Workflow best practices
 
-- Branch: `feat/{issue-number}-{short-kebab-description}`
-- PR title: imperative, descriptive, in English
-- PR body: what changed, why, how to test, closes `#{issue-number}`
+- Start with plan mode (`/plan`) for complex tasks — align on approach before coding.
+- Use manual `/compact` at ~50% context to preserve working memory.
+- Use `Esc Esc` or `/rewind` to undo when the agent goes off-track.
+- Use subagents (`spec-reviewer`, `plan-reviewer`) to offload review and keep main context clean.
+- Break tasks small enough to complete in under 50% context usage.
+
+## Debugging tips
+
+- Use `/doctor` for diagnostics when Claude Code behaves unexpectedly.
+- Share screenshots when stuck with visual issues.
+- Run long-running commands as background tasks for better log visibility.

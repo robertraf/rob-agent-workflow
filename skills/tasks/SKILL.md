@@ -6,6 +6,8 @@ description: >
   branch. Use when user says "break into tasks", "create tasks", "task breakdown",
   "decompose", "create issue", or after running /plan.
   Requires gh CLI authenticated and a Git repository.
+allowed-tools: Read, Glob, Grep, Bash
+argument-hint: "[path to plan or plan content]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0

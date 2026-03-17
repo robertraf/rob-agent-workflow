@@ -6,6 +6,8 @@ description: >
   context. Use when user says "plan this", "technical plan", "how to build", "architect",
   "design the solution", or after running /spec.
   Do NOT use without a spec — run /spec first.
+allowed-tools: Read, Glob, Grep, Bash
+argument-hint: "[path to spec or spec content]"
 metadata:
   author: roberto-ramirez
   version: 1.0.0
