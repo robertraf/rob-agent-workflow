@@ -61,14 +61,26 @@ For each project, read:
 
 ## Step 3 — Compare against templates
 
-Compare each project's CLAUDE.md against the appropriate template in `references/`:
+Load the appropriate templates from this skill's `references/` directory:
+
+- `references/base-template.md` — required/recommended sections for ALL projects
+- `references/node-template.md` — Node.js/TypeScript projects (detected via package.json, tsconfig.json)
+- `references/dotnet-template.md` — .NET projects (detected via *.sln, *.csproj)
+- `references/python-template.md` — Python projects (detected via pyproject.toml, requirements.txt)
+- `references/go-template.md` — Go projects (detected via go.mod)
+
+Compare each project's CLAUDE.md against the base template + the detected type template:
 
 ```
 Divergence Report: ~/project-a
 ═════════════════════════════════
   Type: [detected type]
+  Templates: base + [type-specific]
 
-  Sections in template but missing in project:
+  [REQUIRED] sections missing in project:
+    - [section name]
+
+  [RECOMMENDED] sections missing in project:
     - [section name]
 
   Sections in project but not in template:
@@ -86,6 +98,17 @@ Divergence Report: ~/project-a
 2. Ask for confirmation per project
 3. Apply changes, preserving project-specific sections
 4. Report results
+
+---
+
+## Gotchas
+
+These are common failure modes when syncing configs. Watch for them:
+
+- **Overwriting project-specific content.** A project's CLAUDE.md may have custom sections (e.g., "Deployment", "Known issues") that don't exist in any template. Never delete or overwrite these — they are project-specific and intentional.
+- **Applying the wrong type template.** A monorepo may have both `package.json` and `*.csproj`. Detect the primary type based on the root-level build tool, or apply both templates and let the user resolve conflicts.
+- **Treating RECOMMENDED as REQUIRED.** Missing a RECOMMENDED section is a suggestion, not a failure. Only flag REQUIRED sections as needing action.
+- **Syncing agent definitions.** `.claude/agents/` files are project-specific — agents for a billing service are useless in a docs site. Never sync these across projects.
 
 ---
 
