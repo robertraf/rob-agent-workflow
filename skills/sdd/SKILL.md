@@ -195,6 +195,27 @@ At any point during the pipeline, the user can say:
 
 ---
 
+## Team mode (optional)
+
+When the task list from Phase 3 contains **3+ independent tasks that touch different files**, offer the user the option to use agent teams for parallel implementation and review:
+
+```
+Phase 3 complete. I see N independent tasks that could run in parallel.
+
+Options:
+  • "go" — implement sequentially with /implement (default)
+  • "team" — implement in parallel with /team-implement, review with /team-review
+```
+
+If the user chooses team mode:
+- Phase 4 uses `/team-implement` instead of `/implement`
+- Phase 5 uses `/team-review` instead of `/review`
+- All other phases remain the same
+
+Team mode requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to be enabled.
+
+---
+
 ## When to use /sdd vs individual skills
 
 | Situation | Use |
@@ -202,6 +223,7 @@ At any point during the pipeline, the user can say:
 | New feature from scratch | `/sdd` |
 | Complex multi-file change | `/sdd` |
 | Legacy codebase, unclear domain | `/sdd` |
+| Large feature with parallel tasks | `/sdd` with team mode |
 | Quick bug fix | `/implement` directly |
 | Config change, dependency update | `/ship` directly |
 | Already have a spec from PM | Start at `/plan` |
