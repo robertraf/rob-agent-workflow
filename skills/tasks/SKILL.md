@@ -176,6 +176,19 @@ Next steps:
 
 ---
 
+## Gotchas
+
+These are common failure modes when breaking down tasks. Watch for them:
+
+- **Separating tests from implementation.** "Task 3: Write tests for the new service" as a standalone task is wrong. Tests and implementation belong in the same task — that's how TDD works.
+- **Tasks that aren't self-contained.** If a task says "continue from Task 2" or "using the service created in Task 1" without describing what that service does, the implementing agent will guess. Embed all needed context.
+- **Too many micro-tasks.** If you have 12 tasks for a feature that touches 4 files, you've over-decomposed. The coordination overhead will exceed the benefit. Aim for 3-7 tasks for most features.
+- **Overlapping file ownership.** Two tasks that both modify `src/services/auth.ts` will create merge conflicts when parallelized. Restructure so each task owns distinct files.
+- **Wrong dependency order.** Data models and interfaces should come before the code that uses them. If Task 3 depends on Task 1's types but you didn't mark the dependency, the implementing agent will fail.
+- **Inflating tasks to match plan steps.** Not every plan step needs its own task. If two plan steps touch the same file and make sense together, combine them.
+
+---
+
 ## Important constraints
 
 - **Every task must be self-contained.** If you remove all other tasks, a developer should still understand exactly what this one requires.

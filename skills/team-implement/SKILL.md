@@ -170,6 +170,18 @@ Ask all teammates to shut down, then clean up the team.
 
 ---
 
+## Gotchas
+
+These are common failure modes during parallel implementation. Watch for them:
+
+- **File ownership violations.** The most common and most destructive failure. Teammate A adds a helper to `utils.ts`; Teammate B also adds a helper to `utils.ts`. Result: merge conflict, wasted work. Audit file assignments before spawning — if two teammates share ANY file, restructure.
+- **Shared test suite conflicts.** Even if teammates own different source files, they may share test infrastructure (fixtures, factories, test helpers). If Teammate A modifies a shared fixture, Teammate B's tests may break. Assign shared infrastructure to one teammate.
+- **Teammates diverging on conventions.** Teammate A names functions `handleX`, Teammate B names them `processX`. Without alignment, the codebase becomes inconsistent. Include explicit naming conventions in each teammate's prompt.
+- **Not running the full suite at the end.** Individual teammates test their own code, but integration across teammates' work is only verified by the lead's final test run. Skipping this step means shipping untested interactions.
+- **Too many teammates.** 3 teammates each doing 4 tasks is better than 6 teammates each doing 2 tasks. The coordination overhead of message passing and file ownership tracking scales with team size.
+
+---
+
 ## Important constraints
 
 - **File ownership is sacred.** Two teammates must never edit the same file. Violations cause merge conflicts and wasted work.

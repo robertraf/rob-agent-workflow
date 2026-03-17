@@ -190,6 +190,18 @@ Ask all investigators to shut down, then clean up the team.
 
 ---
 
+## Gotchas
+
+These are common failure modes during parallel debugging. Watch for them:
+
+- **Confirmation bias.** Investigators find evidence that supports their hypothesis and stop looking. Every investigator must actively seek evidence AGAINST their theory — finding disconfirming evidence is more valuable than finding confirming evidence.
+- **Hypotheses that aren't testable.** "Maybe it's a timing issue" is not a hypothesis. "The race condition between the auth middleware and the session store causes a null user when requests arrive within 10ms of each other" is testable. If you can't describe how to prove it wrong, it's not a hypothesis.
+- **Investigators going down rabbit holes.** If an investigator has been working for 20+ messages without finding evidence either way, their hypothesis is too vague or untestable. Redirect them or eliminate the hypothesis.
+- **All hypotheses eliminated, no new ones formed.** This means the symptoms were misunderstood. Go back to Step 1, re-read the error with fresh eyes, and form new hypotheses based on what was ruled out.
+- **Investigators modifying code.** Debug investigators observe and analyze — they do NOT write fixes. If an investigator starts patching code to "test if this fixes it," stop them. The fix comes after the investigation.
+
+---
+
 ## Important constraints
 
 - **Evidence over opinion.** Every claim must cite specific code, logs, or behavior.

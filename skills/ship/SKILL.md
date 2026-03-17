@@ -22,7 +22,15 @@ You are shipping completed work: **Commit, push, and open a pull request.**
 
 ## Prerequisites
 
-Verify before proceeding:
+Run the pre-ship check script to validate readiness:
+
+```bash
+./skills/ship/scripts/pre-ship-check.sh [test-command]
+```
+
+This checks: feature branch, debug code, secrets, .env files, and optionally runs tests. If any check fails, fix before proceeding.
+
+If the script is not available, verify manually:
 
 ```bash
 git branch --show-current   # must be feat/{issue-number}-{name}
@@ -159,9 +167,49 @@ The issue #<number> will be closed automatically when the PR is merged.
 
 ---
 
+## Gotchas
+
+These are common failure modes when shipping. Watch for them:
+
+- **Commit messages that describe the diff, not the intent.** "Update auth.ts" tells the reviewer nothing. "fix(auth): reject expired tokens instead of silently renewing" tells them everything. The commit message explains WHY, not WHAT — the diff already shows what.
+- **Staging everything with `git add .`** Despite the constraint, Claude defaults to this when there are many files. Always list files explicitly — this forces you to review what's being committed and catches accidental inclusions (.env, debug files, unrelated changes).
+- **Vague PR titles.** "Fix bug" or "Update code" are not PR titles. The PR title should read like a changelog entry: "fix(checkout): prevent double-charge when user clicks pay twice."
+- **Forgetting `Closes #issue` in PR body.** Without this, the issue stays open after merge and someone has to manually close it. Always extract the issue number from the branch name and include it.
+- **Bundling unrelated fixes.** "While I was in there, I also fixed..." creates PRs that are hard to review and hard to revert. If you noticed another bug, note it — don't fix it in this PR.
+- **Shipping without running tests first.** Claude sometimes assumes tests pass because they passed during implementation. Dependencies, environment, or other changes may have broken them since. Always re-run before shipping.
+
+---
+
 ## Important constraints
 
 - **Never ship with failing tests.**
 - **Never use `--no-verify`** to skip pre-commit hooks. Fix the issue instead.
 - **Never `git add .` or `git add -A`** without reviewing what's being staged.
 - **One PR per feature/issue.** Don't bundle unrelated changes.
+
+---
+
+## On-demand hook
+
+This skill includes a PreToolUse hook script that blocks dangerous git operations:
+
+```
+scripts/block-dangerous-git.sh
+```
+
+Blocks: `git push --force`, `git reset --hard`, `git add .`, `--no-verify`.
+
+To activate it project-wide, add to your `settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": ["skills/ship/scripts/block-dangerous-git.sh"]
+      }
+    ]
+  }
+}
+```

@@ -104,6 +104,19 @@ Define what must be tested and how:
 
 ---
 
+## Gotchas
+
+These are common failure modes when writing plans. Watch for them:
+
+- **Inventing new patterns.** Claude loves to introduce new abstractions, design patterns, or folder structures. If the codebase already has a pattern for similar functionality, follow it — even if you think yours is "better." New patterns add cognitive load and inconsistency.
+- **Not actually reading the codebase.** Claude sometimes writes a plausible-sounding plan based on general knowledge instead of reading the actual files. If a decision isn't grounded in a specific file or pattern you read, it's a guess.
+- **Proposing libraries not in the project.** Check `package.json`, `*.csproj`, `go.mod`, `Cargo.toml`, etc. before suggesting a new dependency. If the project already has a library that does the job, use it.
+- **Duplicating the spec.** The plan should not restate functional requirements. If you find yourself writing "The system shall...", you're writing spec, not plan. Focus on HOW, not WHAT.
+- **Vague component descriptions.** "Add a new service for handling payments" is useless. "Create `src/services/payment-processor.ts` following the pattern in `src/services/order-processor.ts`, implementing the `PaymentService` interface" gives the agent something to work with.
+- **Over-architecting for a single feature.** If the spec describes one feature, the plan should not introduce a generic framework that "could support future features." Build what's needed now.
+
+---
+
 ## Important constraints
 
 - **Ground decisions in the codebase.** Every architectural decision should reference existing patterns. If you're introducing something new, explain why.

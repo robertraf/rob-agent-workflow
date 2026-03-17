@@ -231,6 +231,19 @@ Team mode requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to be enabled.
 
 ---
 
+## Gotchas
+
+These are common failure modes when orchestrating the full pipeline. Watch for them:
+
+- **Rushing through gates.** Claude tends to auto-approve its own output: "The spec looks complete, proceeding to plan." Gates exist because a human must validate. Always stop and wait for explicit user approval.
+- **Context loss between phases.** By Phase 4, the spec details from Phase 1 may have scrolled out of context. If you're unsure about a requirement, re-read the spec — don't guess from memory.
+- **Scope creep during implementation.** A task says "add validation" and Claude also refactors the surrounding code, adds logging, and improves error messages. Each phase's scope was defined earlier — stick to it.
+- **Skipping review because "I just wrote it."** The author is the worst reviewer. Phase 5 exists precisely because the implementing agent has blind spots about its own code.
+- **Using /sdd for simple changes.** A one-file bug fix does not need 6 phases. The "When to use" table exists for a reason — recommend the right tool.
+- **Losing the issue number.** The branch name and issue number from Phase 3 are needed in Phase 6 for `Closes #N`. Track them explicitly through the pipeline.
+
+---
+
 ## Important constraints
 
 - **Never skip Phase 1 approval.** The spec is the contract.

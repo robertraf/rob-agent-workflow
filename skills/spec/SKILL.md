@@ -119,6 +119,19 @@ Explicitly list what this feature does NOT do. This prevents scope creep and age
 
 ---
 
+## Gotchas
+
+These are common failure modes when writing specs. Watch for them:
+
+- **Sneaking in technology.** Claude tends to write "store in a database", "expose a REST endpoint", or "use a queue". These are implementation decisions — remove them. The spec says WHAT happens, not with what tool.
+- **Vague acceptance criteria.** "The system handles errors gracefully" is not testable. If you can't write a test from the criterion, it's too vague. Force yourself to specify the exact error, the exact response, and the exact user-visible outcome.
+- **Parroting the user's words.** If the user says "it should be fast", don't write "The system shall be fast." Ask: how fast? Under what load? What's the fallback? Clarify before writing.
+- **Skipping the interview.** When `$ARGUMENTS` is brief (one sentence, a vague idea), Claude often jumps straight to writing a spec full of assumptions. If the input is ambiguous, interview first — even if it feels slow.
+- **Too many acceptance criteria.** If you have 15+ Given/When/Then blocks, you're likely specifying implementation behavior, not functional behavior. Group related behaviors and keep criteria at the user-observable level.
+- **Given/When/Then that tests plumbing, not behavior.** "Given the service receives a POST to /api/users" is an implementation detail. "Given an admin wants to create a new user" is behavior. Write from the actor's perspective.
+
+---
+
 ## Important constraints
 
 - **No technology decisions.** Do not mention frameworks, databases, languages, libraries, or architectural patterns. If you catch yourself writing "use X" or "store in Y", remove it.
