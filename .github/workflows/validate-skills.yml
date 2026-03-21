@@ -1,0 +1,25 @@
+name: Validate Skills
+
+on:
+  pull_request:
+    branches: [main, master, develop]
+    paths:
+      - 'skills/**'
+      - 'tests/validate-skills.sh'
+  push:
+    branches: [main, master, develop]
+    paths:
+      - 'skills/**'
+      - 'tests/validate-skills.sh'
+
+jobs:
+  validate:
+    name: Skill Guide Compliance
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run skill validation
+        run: bash tests/validate-skills.sh
