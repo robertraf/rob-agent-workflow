@@ -115,11 +115,13 @@ Review the tasks above. Reply with:
 
 ## Step 4 — Create GitHub issue
 
-Once approved, create the GitHub issue with the full spec, plan, and task checklist:
+Once approved, create the GitHub issue with the full spec, plan, and task checklist.
+
+**All issue content — title, description, task names — must be written in English**, regardless of what language the user, the spec, or the plan used. This is non-negotiable: GitHub issues are the shared contract across sessions and agents, and they must be unambiguous for any reader.
 
 ```bash
 gh issue create \
-  --title "<imperative title from spec>" \
+  --title "<imperative title from spec — IN ENGLISH>" \
   --body "## Spec
 
 <functional spec summary — objective + acceptance criteria>
@@ -146,7 +148,17 @@ Capture the issue number and URL.
 
 ---
 
-## Step 5 — Create the feature branch
+## Step 5 — Validate repository and create the feature branch
+
+Before creating the branch, confirm you are in the correct repository:
+
+```bash
+git remote get-url origin   # verify this is the expected repository
+```
+
+**Show the remote URL to the user and ask them to confirm it is the correct repo** before creating any branch. If the user's project has multiple repos (e.g., frontend and backend), this prevents creating branches in the wrong one.
+
+Once confirmed, create the branch:
 
 ```bash
 git checkout -b feat/<issue-number>-<short-kebab-name>
@@ -158,12 +170,28 @@ Where:
 
 ---
 
-## Step 6 — Confirm
+## Step 6 — Push the branch and link to the issue
+
+Push the branch immediately so it is tracked on the remote and linked to the issue:
+
+```bash
+git push -u origin feat/<issue-number>-<short-kebab-name>
+```
+
+This ensures:
+- The branch exists on the remote from the start (no "forgot to push" issues)
+- Other agents or teammates can find it immediately
+- The branch is associated with the issue early, not just at PR time
+
+---
+
+## Step 7 — Confirm
 
 ```
 ✓ Tasks: N tasks defined
 ✓ Issue: #<number> — <title> (<URL>)
-✓ Branch: feat/<number>-<name>
+✓ Branch: feat/<number>-<name> (pushed to remote)
+✓ Repository: <remote URL>
 
 ──────────────────────────────────────────────
 Next steps:
@@ -180,6 +208,8 @@ Next steps:
 
 These are common failure modes when breaking down tasks. Watch for them:
 
+- **Writing issues in the user's language instead of English.** Even if the user writes the spec in Spanish, Portuguese, or any other language, the GitHub issue must be in English. Issues are the contract — they must be universally readable.
+- **Creating branches in the wrong repository.** In multi-repo projects (e.g., frontend + backend), always verify `git remote get-url origin` before creating a branch. A branch in the wrong repo wastes time and causes confusion.
 - **Separating tests from implementation.** "Task 3: Write tests for the new service" as a standalone task is wrong. Tests and implementation belong in the same task — that's how TDD works.
 - **Tasks that aren't self-contained.** If a task says "continue from Task 2" or "using the service created in Task 1" without describing what that service does, the implementing agent will guess. Embed all needed context.
 - **Too many micro-tasks.** If you have 12 tasks for a feature that touches 4 files, you've over-decomposed. The coordination overhead will exceed the benefit. Aim for 3-7 tasks for most features.
@@ -191,6 +221,9 @@ These are common failure modes when breaking down tasks. Watch for them:
 
 ## Important constraints
 
+- **All GitHub issues must be in English.** Title, description, task names, acceptance criteria — everything. Even if the user communicates in another language, translate to English for the issue. Issues are the cross-session contract.
+- **Verify the repository before creating branches.** In multi-repo projects, confirm `git remote get-url origin` with the user. A branch in the wrong repo is worse than no branch at all.
+- **Push the branch immediately after creation.** Don't wait until `/ship`. Early push ensures the branch is visible, trackable, and linked to the issue.
 - **Every task must be self-contained.** If you remove all other tasks, a developer should still understand exactly what this one requires.
 - **Don't create busywork tasks.** "Set up project structure" or "create boilerplate" are not tasks unless they involve real decisions.
 - **Tasks are the last checkpoint.** After this, code gets written. Make sure the breakdown is pragmatic.
