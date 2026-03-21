@@ -42,7 +42,22 @@ If not on a feature branch, stop and ask the user to switch to the correct branc
 
 ---
 
-## Step 2 — Read the codebase
+## Step 2 — Run the existing test suite
+
+Before writing any code, run the project's full test suite:
+
+```bash
+# Run tests — use whatever command the project uses
+# Examples: dotnet test, bun test, pytest, go test ./..., cargo test, npm test
+```
+
+**All existing tests must pass before you start.** If any tests fail, stop and report them to the user. Do not proceed with implementation on top of a broken test suite — you won't be able to distinguish pre-existing failures from regressions you introduce.
+
+Record the test count (e.g., "47 passing, 0 failing") — you will compare against this baseline after each task.
+
+---
+
+## Step 3 — Read the codebase
 
 Before writing any code:
 
@@ -50,21 +65,22 @@ Before writing any code:
 2. Understand existing conventions (naming, patterns, file structure)
 3. Check for similar implementations to follow
 4. Identify the testing framework and patterns used in the project
+5. **Check if modified methods have documentation (XML doc comments, JSDoc, docstrings, etc.)** — you will need to update it if you change the method's behavior, parameters, or return values
 
 Do not guess. Read the files.
 
 ---
 
-## Step 3 — Work through tasks in order
+## Step 4 — Work through tasks in order
 
 For each task in the task list:
 
-### 3a. Announce the task
+### 4a. Announce the task
 
 State clearly which task you are starting:
 > "Starting Task N: [title]"
 
-### 3b. TDD Cycle — for each behavior in the task
+### 4b. TDD Cycle — for each behavior in the task
 
 #### Red — Write a failing test
 
@@ -96,7 +112,7 @@ If the implementation has duplication or poor structure, clean it up now. Re-run
 
 Move to the next behavior within the same task.
 
-### 3c. Verify the task is complete
+### 4c. Verify the task is complete
 
 When all behaviors in the task are implemented:
 
@@ -110,13 +126,13 @@ When all behaviors in the task are implemented:
   Acceptance criteria: all met
 ```
 
-### 3d. Move to next task
+### 4d. Move to next task
 
-Repeat from 3a for the next task.
+Repeat from 4a for the next task.
 
 ---
 
-## Step 4 — Final verification
+## Step 5 — Final verification
 
 When all tasks are complete, run the full test suite one final time:
 
@@ -153,6 +169,20 @@ If any tests are red, **do not report success.** Diagnose and fix.
 3. **Never skip the refactor step** if there is obvious cleanup to do.
 4. **If a test is unexpectedly hard to write**, that's a signal the design is wrong — reconsider before forcing it.
 5. **Never comment out a failing test.** Never write empty test bodies. Never mark a test as skipped.
+6. **Every task must add or modify tests.** If a task changes behavior, new tests must cover that behavior. If you finish a task and the test count hasn't increased, you likely missed test coverage.
+7. **The test count at the end must be greater than or equal to the baseline from Step 2.** Deleting or reducing tests is a red flag — justify it explicitly.
+
+---
+
+## Documentation Rules
+
+When modifying methods, functions, or classes that have existing documentation (XML doc comments, JSDoc, docstrings, etc.):
+
+1. **If you change a method's behavior**, update its documentation to reflect the new behavior.
+2. **If you add, remove, or rename parameters**, update the parameter documentation.
+3. **If you change the return value or type**, update the return documentation.
+4. **If you add a new public method**, add documentation following the same style as the existing codebase.
+5. **Do not add documentation to undocumented code** — only update what is already documented, and document new public APIs you create.
 
 For a detailed TDD reference including anti-patterns and troubleshooting, read `references/tdd-guide.md` in this skill's directory.
 
@@ -169,6 +199,9 @@ These are common failure modes during implementation. Watch for them:
 - **Testing implementation details.** "Assert that `processPayment` calls `validateCard` internally" couples the test to the implementation. Test the observable behavior: "Given a valid card, when processing payment, then the charge succeeds."
 - **Running tests in your head instead of actually running them.** Claude sometimes claims "the test would fail because..." without executing the test command. Always run the actual test command — the real output often surprises you.
 - **Commenting out or skipping a failing test to "come back to it later."** There is no later. Fix it now or revert. A skipped test is a hidden bug.
+- **Not running existing tests before starting.** If you skip the baseline test run (Step 2), you won't know whether failures are pre-existing or caused by your changes. Always establish a green baseline first.
+- **Implementing without adding new tests.** Every behavioral change needs a test. If you modified code but didn't write any new tests, you skipped the Red step of TDD.
+- **Forgetting to update documentation.** When you change a documented method's signature or behavior, the documentation becomes a lie. Update XML doc comments, JSDoc, docstrings, etc. as part of the Refactor step.
 
 ---
 
