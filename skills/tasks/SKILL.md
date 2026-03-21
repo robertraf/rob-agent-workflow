@@ -5,6 +5,7 @@ description: >
   completable in a single agent session with tests. Creates a GitHub issue and feature
   branch. Use when user says "break into tasks", "create tasks", "task breakdown",
   "decompose", "create issue", or after running /plan.
+  Do NOT use without a spec and plan in context.
   Requires gh CLI authenticated and a Git repository.
 allowed-tools: Read, Glob, Grep, Bash
 argument-hint: "[path to plan or plan content]"

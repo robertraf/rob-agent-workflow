@@ -5,6 +5,7 @@ description: >
   residual old patterns, runs tests, verifies build, and generates a quality report.
   Use when user says "review migration", "validate migration", "check migration status",
   "verify batch changes", or after running /migrate.
+  Do NOT use if no migration has been performed.
 argument-hint: "[migration to validate]"
 metadata:
   author: roberto-ramirez
@@ -36,8 +37,13 @@ If `$ARGUMENTS` is empty, ask the user to provide:
 
 ## Step 1 — Check for residual old patterns
 
-Search the codebase for any remaining usage of the old pattern:
+Run the bundled residual-check script:
 
+```bash
+bash scripts/check-residual-patterns.sh "<old-pattern>" "<scope>" "<ext>"
+```
+
+If the script is not available, fall back to:
 ```bash
 grep -rn "<old-pattern>" --include="*.<ext>" <scope>/
 ```
@@ -146,6 +152,18 @@ Migration Review: [old] → [new]
 
   Recommendation:  Ready to ship (or: Fix N issues first)
 ```
+
+---
+
+## Gotchas
+
+These are common failure modes when validating migrations. Watch for them:
+
+- **Checking only the exact old pattern.** The migration used `OldClass` but aliased imports, dynamic references, string literals, and comments may use variations. Cast a wider net in the residual check.
+- **Ignoring test coverage gaps.** All tests pass, but the tests never exercised the migrated code paths. Check that tests actually cover the new pattern, not just that they don't fail.
+- **Declaring clean too early.** Build passes and tests pass, but runtime behavior differs. If the project has integration or E2E tests, run those too — unit tests alone may miss behavioral regressions.
+- **Missing re-exports and barrel files.** A file was migrated but the barrel file (`index.ts`, `__init__.py`, etc.) still re-exports the old name. These often slip through grep because the barrel references the module, not the pattern directly.
+- **Not checking generated files.** Config files, lockfiles, or auto-generated code may still reference the old pattern and won't be caught by source-only grep.
 
 ---
 

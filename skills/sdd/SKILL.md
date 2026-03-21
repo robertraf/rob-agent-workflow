@@ -24,6 +24,8 @@ You are orchestrating the complete Spec Driven Development pipeline:
 
 Each phase reduces ambiguity. By the time you start writing code, you have everything you need: what the feature does, how it integrates, what the edge cases are, what the tests should verify, and what architecture to follow.
 
+For the full SDD methodology rationale, consult `references/sdd-methodology.md`.
+
 ---
 
 ## Input

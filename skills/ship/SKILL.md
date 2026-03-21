@@ -4,6 +4,7 @@ description: >
   Commits, pushes, and opens a pull request for completed work. Uses Conventional Commits
   format and gh CLI for PR creation. Use when user says "ship", "create PR", "open pull
   request", "push", "ship it", "commit and PR", or after running /implement.
+  Do NOT use without running /review first or with failing tests.
   All tests must be passing before shipping.
 allowed-tools: Read, Glob, Grep, Bash, Edit
 argument-hint: "[optional: commit scope]"

@@ -5,6 +5,7 @@ description: >
   through the task list one at a time, each producing a verified, tested change.
   Use when user says "implement", "start coding", "begin implementation", "TDD this",
   "build it", or after running /tasks.
+  Do NOT use for exploratory coding or prototyping without a task list.
   Requires a task list in context and an active feature branch.
 argument-hint: "[task list or task number]"
 metadata:

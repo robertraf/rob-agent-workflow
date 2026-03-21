@@ -36,10 +36,14 @@ If `$ARGUMENTS` is empty, ask the user to provide:
 
 ## Step 1 — Scan for files matching the source pattern
 
-Identify all files containing the source pattern:
+Identify all files containing the source pattern. Run the bundled scan script:
 
 ```bash
-# Adapt the search to the project's language and structure
+bash scripts/scan-pattern.sh "<source-pattern>" "<scope>" "<ext>"
+```
+
+If the script is not available, fall back to:
+```bash
 grep -rl "<source-pattern>" --include="*.<ext>" <scope>/
 ```
 
@@ -109,13 +113,13 @@ If tests fail:
 
 ## Step 5 — Validate after every batch of 5 files
 
-After every 5 files, run full validation:
+After every 5 files, run the bundled validation script:
 
 ```bash
-# Full build + full test suite — use project's commands
+bash scripts/validate-migration.sh "<old-pattern>" "<scope>" "<ext>"
 ```
 
-If build or tests fail, stop and fix before continuing.
+This runs a residual check, build, and full test suite. If any step fails, stop and fix before continuing.
 
 ---
 
