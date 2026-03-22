@@ -9,6 +9,7 @@ description: >
   Do NOT use for quick reviews of small changes — use /review instead.
   Do NOT use when agent teams are not enabled.
 argument-hint: "[PR number, branch, or file paths to review]"
+context: fork
 metadata:
   author: roberto-ramirez
   version: 1.0.0

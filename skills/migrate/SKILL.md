@@ -6,6 +6,7 @@ description: >
   from X to Y", "replace pattern across files", "mass refactor", or "migrate codebase".
   Do NOT use for single-file changes or non-migration refactors.
 argument-hint: "[source pattern → target pattern]"
+allowed-tools: Read, Glob, Grep, Bash, Edit, Write
 metadata:
   author: roberto-ramirez
   version: 1.0.0

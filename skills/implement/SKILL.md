@@ -156,7 +156,7 @@ Report:
 ✓ Build: clean
 
 Implementation complete. Run:
-  /ship
+  /review
 ```
 
 If any tests are red, **do not report success.** Diagnose and fix.
