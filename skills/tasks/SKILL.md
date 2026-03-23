@@ -92,7 +92,7 @@ From the plan, create an ordered task list. Each task must be:
 
 ## Step 3 — Present the task list for review
 
-Show the complete task list and ask the user:
+Show the complete task list, then use the `AskUserQuestion` tool to present an interactive approval prompt:
 
 ```
 Task breakdown complete — N tasks identified.
@@ -104,11 +104,18 @@ Task breakdown complete — N tasks identified.
 
 Parallelism: Tasks [X, Y] can run concurrently.
 Estimated commits: N
-
-Review the tasks above. Reply with:
-  • "go" — to create the GitHub issue and branch
-  • Your feedback — I will revise the breakdown
 ```
+
+- **Question:** "Task breakdown complete — N tasks identified. How do you want to proceed?"
+- **Header:** "Task review"
+- **Options:**
+  1. **Go** — "Create the GitHub issue and branch"
+  2. **Go with comments** — "Create the issue, but note my feedback for implementation"
+  3. **Request changes** — "Revise the task breakdown based on my feedback"
+
+- If the user selects **Go**: proceed to create the GitHub issue and branch.
+- If the user selects **Go with comments**: read their feedback, carry it forward as context for implementation, and proceed to create the issue.
+- If the user selects **Request changes** (or selects "Other" with feedback): revise the breakdown incorporating their feedback, then present the gate again.
 
 **Do NOT create the issue until the user approves the task breakdown.**
 
