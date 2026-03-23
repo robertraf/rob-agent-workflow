@@ -81,7 +81,9 @@ For each changed file, check:
 - Are there missing indexes for new queries?
 
 ### Tests
-- Are new behaviors covered by tests?
+- Every new behavior has at least one test
+- Every new validation rule has a positive test (valid input accepted) and a negative test (invalid input rejected)
+- Test coverage for changed code paths is adequate — if a code path was modified, a test should exercise it
 - Do tests verify edge cases and error paths, not just happy path?
 - Are tests deterministic (no flaky timing, no test interdependence)?
 
@@ -130,6 +132,7 @@ These are common failure modes during code review. Watch for them:
 - **False positive blocking issues.** Marking something as "Blocking" when it's actually a preference or theoretical concern erodes trust. Reserve "Blocking" for things that will cause bugs, security holes, or data loss in production.
 - **Missing the security forest for the trees.** Claude often checks individual lines for injection but misses auth/authz gaps: "this endpoint is accessible without authentication" or "this query returns data from other tenants."
 - **Not running the tests.** A review that says "tests look correct" without actually running them is incomplete. Run them — sometimes tests that look correct fail for environment or dependency reasons.
+- **Only running unit tests.** Projects often have multiple test suites (unit, integration, functional, e2e). Discover and run ALL available suites. If integration or functional tests require infrastructure (database, Docker, external services), inform the user and ask them to run those tests before approving the review.
 
 ---
 
