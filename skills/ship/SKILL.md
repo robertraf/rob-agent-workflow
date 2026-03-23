@@ -103,7 +103,15 @@ Use the [Conventional Commits](https://www.conventionalcommits.org/) format:
 
 ---
 
-## Step 4 — Push to remote
+## Step 4 — Verify repository and push to remote
+
+Before pushing, confirm you are in the correct repository:
+
+```bash
+git remote get-url origin   # verify this is the expected repository
+```
+
+**In multi-repo projects** (e.g., frontend + backend), show the remote URL to the user and confirm before pushing. A push to the wrong remote is hard to undo and creates confusion.
 
 ```bash
 git push -u origin "$(git branch --show-current)"
@@ -143,6 +151,8 @@ Closes #<issue-number>"
 - Under 70 characters
 - Same style as commit description
 
+**Language rule:** All commit messages, PR titles, and PR descriptions must be written in English, regardless of the language the user communicates in. This is non-negotiable — Git history and PRs are the shared record across teams and sessions.
+
 ---
 
 ## Step 6 — Update the issue (optional)
@@ -178,6 +188,8 @@ These are common failure modes when shipping. Watch for them:
 - **Forgetting `Closes #issue` in PR body.** Without this, the issue stays open after merge and someone has to manually close it. Always extract the issue number from the branch name and include it.
 - **Bundling unrelated fixes.** "While I was in there, I also fixed..." creates PRs that are hard to review and hard to revert. If you noticed another bug, note it — don't fix it in this PR.
 - **Shipping without running tests first.** Claude sometimes assumes tests pass because they passed during implementation. Dependencies, environment, or other changes may have broken them since. Always re-run before shipping.
+- **Pushing to the wrong repository.** In multi-repo projects, always verify `git remote get-url origin` before pushing. A push to the wrong remote creates duplicate branches and confusion. Use absolute paths for all git operations when working across repos.
+- **Writing commits or PR descriptions in the user's language.** Even if the user communicates in Spanish, Portuguese, or another language, all commit messages, PR titles, and PR bodies must be in English. Git history is the shared record — it must be universally readable.
 
 ---
 

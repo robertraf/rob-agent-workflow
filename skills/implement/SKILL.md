@@ -45,16 +45,29 @@ If not on a feature branch, stop and ask the user to switch to the correct branc
 
 ## Step 2 — Run the existing test suite
 
-Before writing any code, run the project's full test suite:
+Before writing any code, discover and run **all** test suites in the project:
+
+1. **Discover test projects/suites.** Look for all test directories, test projects, or test configurations — not just unit tests. Projects commonly have multiple suites: unit tests, integration tests, functional tests, end-to-end tests.
+
+```bash
+# Examples of discovering test suites:
+# .NET: find all *.Tests.csproj or *.IntegrationTests.csproj
+# JS/TS: look for test configs (jest.config.*, vitest.config.*, cypress.config.*)
+# Python: look for test directories, pytest.ini, tox.ini
+```
+
+2. **Run every suite you can.** Use whatever commands the project uses:
 
 ```bash
 # Run tests — use whatever command the project uses
 # Examples: dotnet test, bun test, pytest, go test ./..., cargo test, npm test
 ```
 
+3. **If a test suite requires infrastructure** (database, external services, Docker, etc.) that is not available, **inform the user explicitly** and ask them to run those tests before you proceed. Do not silently skip them.
+
 **All existing tests must pass before you start.** If any tests fail, stop and report them to the user. Do not proceed with implementation on top of a broken test suite — you won't be able to distinguish pre-existing failures from regressions you introduce.
 
-Record the test count (e.g., "47 passing, 0 failing") — you will compare against this baseline after each task.
+Record the test count per suite (e.g., "UnitTests: 47 passing, IntegrationTests: 12 passing") — you will compare against this baseline after each task.
 
 ---
 
