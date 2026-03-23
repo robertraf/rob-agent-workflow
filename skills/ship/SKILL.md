@@ -26,7 +26,7 @@ You are shipping completed work: **Commit, push, and open a pull request.**
 Run the pre-ship check script to validate readiness:
 
 ```bash
-./skills/ship/scripts/pre-ship-check.sh [test-command]
+${CLAUDE_SKILL_DIR}/scripts/pre-ship-check.sh [test-command]
 ```
 
 This checks: feature branch, debug code, secrets, .env files, and optionally runs tests. If any check fails, fix before proceeding.

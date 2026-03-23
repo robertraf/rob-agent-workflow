@@ -9,6 +9,7 @@ description: >
   Do NOT use for sequential tasks with dependencies — use /implement instead.
   Do NOT use when agent teams are not enabled.
 argument-hint: "[task list or issue number]"
+context: fork
 metadata:
   author: roberto-ramirez
   version: 1.0.0

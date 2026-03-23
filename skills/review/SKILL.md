@@ -36,7 +36,7 @@ If `$ARGUMENTS` specifies a file or branch, review only those changes. Otherwise
 Use the helper script to collect review data in one pass:
 
 ```bash
-./skills/review/scripts/gather-changes.sh [base-branch]
+${CLAUDE_SKILL_DIR}/scripts/gather-changes.sh [base-branch]
 ```
 
 This collects: changed files, working tree status, debug statements, TODO/FIXME, possible secrets, and commit log. Review the output before proceeding.

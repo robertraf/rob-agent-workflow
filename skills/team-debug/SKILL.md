@@ -10,6 +10,7 @@ description: >
   Do NOT use for obvious bugs with clear stack traces — debug directly instead.
   Do NOT use when agent teams are not enabled.
 argument-hint: "[bug description, error message, or issue number]"
+context: fork
 metadata:
   author: roberto-ramirez
   version: 1.0.0
