@@ -55,15 +55,20 @@ Execute the `/spec` workflow:
 
 ### Gate: User approval
 
-```
-Phase 1 complete — Functional spec ready.
+Use the `AskUserQuestion` tool to present an interactive approval prompt:
 
-Review the spec above. Reply with:
-  • "approved" — proceed to technical plan
-  • Your feedback — I will revise the spec
-```
+- **Question:** "Phase 1 complete — Functional spec ready. How do you want to proceed?"
+- **Header:** "Spec review"
+- **Options:**
+  1. **Approve** — "Proceed to technical plan (Phase 2)"
+  2. **Approve with comments** — "Proceed to Phase 2, but note my feedback for later phases"
+  3. **Request changes** — "Revise the spec based on my feedback before proceeding"
 
 **Do NOT proceed until the user approves.** This is the most critical gate.
+
+- If the user selects **Approve**: proceed to Phase 2.
+- If the user selects **Approve with comments**: read their feedback, acknowledge it, carry it forward as context for later phases, and proceed to Phase 2.
+- If the user selects **Request changes** (or selects "Other" with feedback): revise the spec incorporating their feedback, then present the gate again.
 
 ---
 
@@ -82,15 +87,20 @@ Execute the `/plan` workflow:
 
 ### Gate: User approval
 
-```
-Phase 2 complete — Technical plan ready.
+Use the `AskUserQuestion` tool to present an interactive approval prompt:
 
-Review the plan above. Reply with:
-  • "approved" — proceed to task breakdown
-  • Your feedback — I will revise the plan
-```
+- **Question:** "Phase 2 complete — Technical plan ready. How do you want to proceed?"
+- **Header:** "Plan review"
+- **Options:**
+  1. **Approve** — "Proceed to task breakdown (Phase 3)"
+  2. **Approve with comments** — "Proceed to Phase 3, but note my feedback for later phases"
+  3. **Request changes** — "Revise the plan based on my feedback before proceeding"
 
 **Do NOT proceed until the user approves.** The plan is where developer expertise matters most.
+
+- If the user selects **Approve**: proceed to Phase 3.
+- If the user selects **Approve with comments**: read their feedback, acknowledge it, carry it forward as context for later phases, and proceed to Phase 3.
+- If the user selects **Request changes** (or selects "Other" with feedback): revise the plan incorporating their feedback, then present the gate again.
 
 ---
 
@@ -105,16 +115,25 @@ Execute the `/tasks` workflow:
 
 ### Gate: User approval + issue created
 
+Display the summary, then use the `AskUserQuestion` tool to present an interactive approval prompt:
+
 ```
 Phase 3 complete.
   ✓ Tasks: N tasks defined
   ✓ Issue: #<number> — <title>
   ✓ Branch: feat/<number>-<name>
-
-Review the tasks above. Reply with:
-  • "go" — proceed to implementation
-  • Your feedback — I will revise the tasks
 ```
+
+- **Question:** "Phase 3 complete — Tasks defined and issue created. How do you want to proceed?"
+- **Header:** "Task review"
+- **Options:**
+  1. **Go** — "Proceed to implementation (Phase 4)"
+  2. **Go with comments** — "Proceed to Phase 4, but note my feedback"
+  3. **Request changes** — "Revise the tasks based on my feedback before proceeding"
+
+- If the user selects **Go**: proceed to Phase 4.
+- If the user selects **Go with comments**: read their feedback, carry it forward, and proceed to Phase 4.
+- If the user selects **Request changes** (or selects "Other" with feedback): revise the tasks incorporating their feedback, then present the gate again.
 
 ---
 
@@ -201,13 +220,13 @@ At any point during the pipeline, the user can say:
 
 When the task list from Phase 3 contains **3+ independent tasks that touch different files**, offer the user the option to use agent teams for parallel implementation and review:
 
-```
-Phase 3 complete. I see N independent tasks that could run in parallel.
+Use the `AskUserQuestion` tool:
 
-Options:
-  • "go" — implement sequentially with /implement (default)
-  • "team" — implement in parallel with /team-implement, review with /team-review
-```
+- **Question:** "Phase 3 complete — I see N independent tasks that could run in parallel. How do you want to implement?"
+- **Header:** "Team mode"
+- **Options:**
+  1. **Sequential (Recommended)** — "Implement sequentially with /implement"
+  2. **Parallel (team mode)** — "Implement in parallel with /team-implement, review with /team-review"
 
 If the user chooses team mode:
 - Phase 4 uses `/team-implement` instead of `/implement`
