@@ -121,35 +121,82 @@ git push -u origin "$(git branch --show-current)"
 
 ## Step 5 — Create the pull request
 
-Extract the issue number from the branch name and create the PR:
+Extract the issue number from the branch name and create the PR.
+
+### PR title format
+
+Use conventional commit style for the PR title — it should match the primary commit type:
+
+```
+<type>(<scope>): <imperative description>
+```
+
+- **type**: `feat`, `fix`, `refactor`, `chore`, `perf`, `docs`, `test` — same as conventional commits
+- **scope**: the module, component, or area affected
+- **description**: imperative mood, lowercase, no period, under 70 characters
+
+Examples:
+- `feat(auth): add OAuth2 login with Google and GitHub`
+- `fix(checkout): prevent double-charge on concurrent submissions`
+- `refactor(api): migrate REST endpoints to GraphQL schema`
+
+### PR body template
 
 ```bash
 gh pr create \
-  --title "<imperative, descriptive title>" \
+  --title "<type>(<scope>): <imperative description>" \
   --body "## Summary
 
-<1-3 bullet points describing what changed and why>
+<1-2 sentence high-level description of what this PR does and why>
 
-## Changes
+### What changed
 
-- \`path/to/file\`: <what changed>
-- \`path/to/file\`: <what changed>
+- \`path/to/file\`: <what changed and why>
+- \`path/to/file\`: <what changed and why>
+
+### Change overview
+
+\`\`\`mermaid
+graph TD
+    A[Modified: component/module] -->|calls| B[Modified: component/module]
+    C[New: component/module] -->|depends on| A
+\`\`\`
+
+> Show how the changed/new components relate to each other.
+> Use labels like 'New:', 'Modified:', 'Deleted:' to clarify the type of change.
+> Omit this section if the change is trivial (e.g., single-file fix, config change).
 
 ## How to test
 
-- [ ] <step 1>
-- [ ] <step 2>
-- [ ] All tests pass
+1. <step-by-step instructions to verify the change>
+2. <include specific commands, URLs, or inputs>
+3. Run \`<test command>\` — all tests pass
+
+## Breaking changes
+
+> _None_ — or describe what breaks and how consumers should migrate.
 
 ## References
 
 Closes #<issue-number>"
 ```
 
-**PR title rules:**
+### Diagram guidelines
+
+Include the change overview diagram when it adds clarity:
+
+| Include diagram when | Skip diagram when |
+|----------------------|-------------------|
+| PR touches 3+ files across modules | Single-file change |
+| New component integrates with existing ones | Simple bug fix |
+| Data flow or control flow changes | Config or docs change |
+| Reviewer needs visual context for architecture | Straightforward refactor |
+
+### PR title rules (summary)
+- Conventional commit format: `type(scope): description`
 - Imperative mood, in English
 - Under 70 characters
-- Same style as commit description
+- Same type as the primary commit
 
 **Language rule:** All commit messages, PR titles, and PR descriptions must be written in English, regardless of the language the user communicates in. This is non-negotiable — Git history and PRs are the shared record across teams and sessions.
 
@@ -184,7 +231,7 @@ These are common failure modes when shipping. Watch for them:
 
 - **Commit messages that describe the diff, not the intent.** "Update auth.ts" tells the reviewer nothing. "fix(auth): reject expired tokens instead of silently renewing" tells them everything. The commit message explains WHY, not WHAT — the diff already shows what.
 - **Staging everything with `git add .`** Despite the constraint, Claude defaults to this when there are many files. Always list files explicitly — this forces you to review what's being committed and catches accidental inclusions (.env, debug files, unrelated changes).
-- **Vague PR titles.** "Fix bug" or "Update code" are not PR titles. The PR title should read like a changelog entry: "fix(checkout): prevent double-charge when user clicks pay twice."
+- **Vague PR titles.** "Fix bug" or "Update code" are not PR titles. Use conventional commit format: `fix(checkout): prevent double-charge when user clicks pay twice`. The title should read like a changelog entry — type, scope, and a clear imperative description.
 - **Forgetting `Closes #issue` in PR body.** Without this, the issue stays open after merge and someone has to manually close it. Always extract the issue number from the branch name and include it.
 - **Bundling unrelated fixes.** "While I was in there, I also fixed..." creates PRs that are hard to review and hard to revert. If you noticed another bug, note it — don't fix it in this PR.
 - **Shipping without running tests first.** Claude sometimes assumes tests pass because they passed during implementation. Dependencies, environment, or other changes may have broken them since. Always re-run before shipping.

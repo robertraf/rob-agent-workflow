@@ -127,23 +127,78 @@ Once approved, create the GitHub issue with the full spec, plan, and task checkl
 
 **All issue content — title, description, task names — must be written in English**, regardless of what language the user, the spec, or the plan used. This is non-negotiable: GitHub issues are the shared contract across sessions and agents, and they must be unambiguous for any reader.
 
+### Issue title format
+
+Use conventional commit style for the issue title:
+
+```
+<type>(<scope>): <imperative description>
+```
+
+- **type**: `feat`, `fix`, `refactor`, `chore`, `perf`, `docs` — same as conventional commits
+- **scope**: the module, component, or area affected (e.g., `auth`, `api`, `ui`)
+- **description**: imperative mood, lowercase, no period, under 70 characters
+
+Examples:
+- `feat(auth): add OAuth2 login with Google and GitHub`
+- `fix(checkout): prevent double-charge on concurrent submissions`
+- `refactor(api): migrate REST endpoints to GraphQL schema`
+
+### Issue body template
+
 ```bash
 gh issue create \
-  --title "<imperative title from spec — IN ENGLISH>" \
-  --body "## Spec
+  --title "<type>(<scope>): <imperative description — IN ENGLISH>" \
+  --body "## Objective
 
-<functional spec summary — objective + acceptance criteria>
+<1-2 sentence summary of WHAT this feature/fix achieves and WHY it matters>
 
-## Plan
+## Acceptance criteria
 
-<technical plan summary — architecture decisions + affected components>
+- [ ] Given [precondition], when [action], then [expected result]
+- [ ] Given [precondition], when [action], then [expected result]
+- [ ] All tests pass
+
+## Architecture overview
+
+<technical plan summary — architecture decisions, patterns, affected components>
+
+\`\`\`mermaid
+graph TD
+    A[Component/Module affected] --> B[New/Modified component]
+    B --> C[Downstream dependency]
+    B --> D[Downstream dependency]
+\`\`\`
+
+> Replace with an actual architecture diagram showing the components involved
+> and how they interact. Use flowchart for data/control flow, classDiagram for
+> structural changes, or sequenceDiagram for interaction patterns.
+> Omit this section if the change is trivial (e.g., single-file fix).
 
 ## Tasks
 
-- [ ] Task 1: [title]
-- [ ] Task 2: [title]
-- [ ] Task 3: [title]
-...
+- [ ] Task 1: [title] — [brief what and why]
+- [ ] Task 2: [title] — [brief what and why]
+- [ ] Task 3: [title] — [brief what and why]
+
+### Dependency graph
+
+\`\`\`mermaid
+graph LR
+    T1[Task 1: title] --> T2[Task 2: title]
+    T1 --> T3[Task 3: title]
+    T2 --> T4[Task 4: title]
+    T3 --> T4
+\`\`\`
+
+> Show task dependencies. Tasks without arrows between them can run in parallel.
+> Omit if all tasks are sequential or there are fewer than 3 tasks.
+
+## Context for implementers
+
+- **Branch:** \`feat/<issue-number>-<short-kebab-name>\`
+- **Key files:** \`path/to/main/file\`, \`path/to/other/file\`
+- **Constraints:** [any technical constraints, API limits, backward compatibility, etc.]
 
 ## References
 
@@ -151,6 +206,17 @@ gh issue create \
 - Plan produced by: /plan" \
   --label "<feature|bug|chore>"
 ```
+
+### Diagram guidelines
+
+Include Mermaid diagrams when they add clarity — not for every issue:
+
+| Include diagram when | Skip diagram when |
+|----------------------|-------------------|
+| Multiple components interact | Single-file change |
+| Task dependencies are non-linear | All tasks are sequential |
+| Data flows through multiple layers | Simple CRUD operation |
+| Architecture changes affect boundaries | Cosmetic or config change |
 
 Capture the issue number and URL.
 
