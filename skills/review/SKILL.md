@@ -95,13 +95,43 @@ For each changed file, check:
 
 ---
 
-## Step 3 — Produce the review
+## Step 3 — Run build and tests
+
+A review that says "tests look correct" without running them is incomplete. Run the project's build and full test suite.
+
+1. **Discover test suites.** Look for all test directories, projects, or configurations — not just unit tests. Projects commonly have: unit tests, integration tests, functional tests, end-to-end tests.
+
+2. **Run the build:**
+
+```bash
+# Use whatever build command the project uses
+# Examples: dotnet build, bun run build, go build ./..., cargo build, npm run build, make
+```
+
+3. **Run every test suite you can:**
+
+```bash
+# Use whatever test command the project uses
+# Examples: dotnet test, bun test, pytest, go test ./..., cargo test, npm test
+```
+
+4. **If a test suite requires infrastructure** (database, Docker, external services) that is not available, inform the user explicitly and ask them to run those tests manually.
+
+Record the results — you will include them in the review output.
+
+**If the build fails or tests fail, report them as blocking issues.** Do NOT produce a clean review with failing tests.
+
+---
+
+## Step 4 — Produce the review
 
 Output the following structure:
 
 ### Code Review
 
 **Scope:** [files reviewed]
+**Build:** Pass / Fail
+**Tests:** [N passing, N failing — per suite]
 **Verdict:** Clean / Minor Issues / Needs Changes / Blocking Issues
 
 #### Issues Found

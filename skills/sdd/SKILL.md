@@ -169,17 +169,19 @@ Execute the `/review` workflow:
 2. Check test coverage gaps and convention adherence
 3. Fix any blocking or major issues found
 
-### Gate: Clean review
+### Gate: Clean review + build and tests passing
 
 ```
 Phase 5 complete.
+  ✓ Build: clean
+  ✓ Tests: N passing, 0 failures
   ✓ Review: Clean (or Minor Issues only)
   ✓ All blocking issues resolved
 
 Proceeding to ship...
 ```
 
-If blocking issues are found, fix them and re-review. Do NOT proceed with blocking issues.
+If the build fails, tests fail, or blocking issues are found, fix them and re-review. Do NOT proceed with failures.
 
 ---
 
