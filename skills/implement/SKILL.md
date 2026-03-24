@@ -161,18 +161,50 @@ Also verify the build compiles cleanly:
 # Examples: dotnet build, bun run build, go build ./..., cargo build, npm run build
 ```
 
+If any tests are red, **do not report success.** Diagnose and fix.
+
+---
+
+## Step 6 — Refresh the GitHub issue description
+
+After implementation is complete, **update the GitHub issue** to reflect the actual state of the implementation. The original issue was created before any code was written — it may now be outdated.
+
+Extract the issue number from the branch name (`feat/<issue-number>-...`), then:
+
+1. **Read the current issue body:**
+
+```bash
+gh issue view <issue-number>
+```
+
+2. **Update the issue body** with `gh issue edit` to reflect:
+   - **Completed tasks:** Check off all task checkboxes (`- [x]`) that were implemented
+   - **Deviations from the plan:** If any task was implemented differently than originally described, update the task description to match what was actually built
+   - **New files or components:** If the implementation created files not listed in the original "Key files" section, add them
+   - **Updated acceptance criteria:** If any acceptance criteria changed during implementation, reflect the final version
+
+```bash
+gh issue edit <issue-number> --body "<updated body>"
+```
+
+3. **Preserve the original structure.** Do not rewrite the issue from scratch — update the existing sections in place. The issue format must remain consistent with the `/tasks` template.
+
+**Rules:**
+- All content must remain in English.
+- Do not remove information — update it. If a task was split or merged during implementation, note what changed.
+- If nothing changed from the original issue, skip this step.
+
 Report:
 
 ```
 ✓ All tasks complete (N/N)
 ✓ All tests passing (N tests, 0 failures)
 ✓ Build: clean
+✓ Issue #<number>: description refreshed
 
 Implementation complete. Run:
   /review
 ```
-
-If any tests are red, **do not report success.** Diagnose and fix.
 
 ---
 
