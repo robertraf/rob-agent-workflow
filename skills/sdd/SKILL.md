@@ -145,16 +145,18 @@ Execute the `/implement` workflow:
 2. For each task: Red → Green → Refactor
 3. Verify each task before moving to the next
 4. Run full test suite after all tasks complete
+5. **Refresh the GitHub issue description** to reflect what was actually implemented (completed tasks, deviations, new files)
 
-### Gate: All tests passing
+### Gate: All tests passing + issue refreshed
 
 ```
 Phase 4 complete.
   ✓ All tasks implemented (N/N)
   ✓ Tests: N passing, 0 failures
   ✓ Build: clean
+  ✓ Issue #<number>: description refreshed
 
-Proceeding to ship...
+Proceeding to review...
 ```
 
 If tests fail, diagnose and fix. Do NOT proceed with failures.
@@ -193,17 +195,21 @@ Execute the `/ship` workflow:
 2. Stage and commit using Conventional Commits
 3. Push to remote
 4. Create pull request via `gh pr create` linking the issue
+5. **Refresh the issue description** with final state (completed tasks, actual files, any post-review changes)
 
-### Gate: PR created
+### Gate: PR created + descriptions current
 
 ```
 Phase 6 complete.
   ✓ Committed: <message>
   ✓ Pushed to: feat/<number>-<name>
   ✓ PR created: <URL>
+  ✓ Issue #<number>: description refreshed
 
 Issue #<number> will close automatically when the PR is merged.
 ```
+
+> **Post-ship updates:** If review feedback, CI fixes, or follow-up commits are pushed after the PR is created, re-run `/ship` Step 8 to refresh the PR description so it reflects the latest changes.
 
 ---
 
@@ -264,6 +270,7 @@ These are common failure modes when orchestrating the full pipeline. Watch for t
 - **Skipping review because "I just wrote it."** The author is the worst reviewer. Phase 5 exists precisely because the implementing agent has blind spots about its own code.
 - **Using /sdd for simple changes.** A one-file bug fix does not need 6 phases. The "When to use" table exists for a reason — recommend the right tool.
 - **Losing the issue number.** The branch name and issue number from Phase 3 are needed in Phase 6 for `Closes #N`. Track them explicitly through the pipeline.
+- **Stale issue and PR descriptions.** The issue is created in Phase 3 before any code is written, and the PR is created in Phase 6 at a point-in-time snapshot. If implementation deviates from the plan, or review feedback triggers changes, these descriptions become outdated. Always refresh descriptions at Phase 4 completion (issue) and after any post-PR commits (PR).
 
 ---
 

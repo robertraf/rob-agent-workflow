@@ -202,14 +202,30 @@ Include the change overview diagram when it adds clarity:
 
 ---
 
-## Step 6 — Update the issue (optional)
+## Step 6 — Refresh the issue description
 
-If the issue has a task checklist, mark completed tasks:
+Update the GitHub issue to reflect the final state of the shipped work. The issue was created before implementation — it must now match what was actually built.
+
+1. **Read the current issue body:**
 
 ```bash
-# Check all tasks in the issue body
 gh issue view <issue-number>
 ```
+
+2. **Update the issue body** with `gh issue edit`:
+   - Check off all completed task checkboxes (`- [x]`)
+   - Update any descriptions that diverged from the original plan during implementation or review
+   - Add any new files, components, or constraints discovered during development
+   - Ensure the "Context for implementers" section reflects the final branch and key files
+
+```bash
+gh issue edit <issue-number> --body "<updated body>"
+```
+
+**Rules:**
+- Preserve the original issue structure — update in place, do not rewrite.
+- All content must remain in English.
+- If nothing changed from the original issue, skip the edit.
 
 ---
 
@@ -219,9 +235,38 @@ gh issue view <issue-number>
 ✓ Committed: <commit message first line>
 ✓ Pushed to: feat/<issue-number>-<name>
 ✓ PR created: <PR URL>
+✓ Issue #<number>: description refreshed
 
 The issue #<number> will be closed automatically when the PR is merged.
 ```
+
+---
+
+## Step 8 — Refresh the PR description (post-review updates)
+
+If additional commits are pushed to the branch **after** the PR was created (e.g., from review feedback, CI fixes, or follow-up changes), the PR description may become stale. In that case, update it:
+
+1. **Check if the PR already exists and if new commits were added since creation:**
+
+```bash
+gh pr view --json number,url,body,commits
+```
+
+2. **If the PR body no longer matches the actual changes**, update it with `gh pr edit`:
+   - Regenerate the "What changed" section to include all files modified across all commits
+   - Update the "Change overview" diagram if the component relationships changed
+   - Update "How to test" if the testing steps changed
+   - Keep `Closes #<issue-number>` in the References section
+
+```bash
+gh pr edit <pr-number> --body "<updated body>"
+```
+
+**Rules:**
+- Preserve the PR body structure from the `/ship` template — update in place.
+- All content must remain in English.
+- Only refresh if there are meaningful changes since the PR was created. Cosmetic or formatting-only commits do not warrant a refresh.
+- If this is the initial ship (PR was just created), skip this step — the description is already fresh.
 
 ---
 
