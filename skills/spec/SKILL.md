@@ -39,11 +39,15 @@ If `$ARGUMENTS` is empty, ask the user to describe the feature, change, or bug t
 
 Do not guess. Interview the user to eliminate ambiguity before writing anything.
 
+**Think Before Coding:** The most common LLM failure is silently picking one interpretation and building to it. If "export user data" could mean a file download, an API endpoint, or a background job — present all three and ask. Surface tradeoffs, don't hide them.
+
 **If `$ARGUMENTS` provides only a brief description or user story**, use this interview approach:
 
 1. Read any existing related code using Glob and Grep to understand the current system.
-2. Ask the user **focused questions in a single message** covering the gaps below.
-3. Wait for answers before proceeding to Step 2.
+2. **List your assumptions explicitly** — what you're inferring that the user didn't say. Present multiple interpretations if they exist.
+3. Ask the user **focused questions in a single message** covering the gaps below.
+4. If a simpler approach exists than what the user described, say so. Push back when warranted.
+5. Wait for answers before proceeding to Step 2.
 
 **Questions to cover** (skip any the user already answered):
 
