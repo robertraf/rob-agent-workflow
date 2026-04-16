@@ -142,9 +142,9 @@ claude --plugin-dir /path/to/rob-agent-workflow
 
 Skills are namespaced: `/sdd:run`, `/sdd:spec`, `/sdd:plan`, `/sdd:implement`, etc.
 
-### Recommended permissions
+### Recommended settings
 
-If you want to pre-approve common operations, add these to your project or user `settings.json`:
+Plugins cannot ship permissions or environment variables. Add these to your project or user `settings.json` for a smoother experience:
 
 ```json
 {
@@ -152,14 +152,26 @@ If you want to pre-approve common operations, add these to your project or user 
     "allow": [
       "Bash(gh issue:*)",
       "Bash(gh pr:*)",
+      "Bash(gh api:*)",
       "Bash(git checkout:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git push:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(git rebase -i *)"
     ]
+  },
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   }
 }
 ```
+
+> **Note:** The plugin ships an automatic PreToolUse hook that blocks `git push --force`, `git reset --hard`, `git add .`, and `--no-verify`. The deny rules above are a defense-in-depth complement. The `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` env var is required for `/sdd:team-*` skills.
 
 ### Uninstall
 
