@@ -87,6 +87,13 @@ For each changed file, check:
 - Do tests verify edge cases and error paths, not just happy path?
 - Are tests deterministic (no flaky timing, no test interdependence)?
 
+### Simplicity & Scope
+- No over-abstraction: class hierarchies, strategy patterns, or factories for single-use code
+- No speculative features: caching, validation, notification hooks, or config options nobody asked for
+- No drive-by refactoring: unrelated style changes, added type hints, rewritten comments, reformatted code
+- Every changed line traces directly to the task — if it doesn't, flag it
+- Assumptions are stated, not silently baked in
+
 ### Conventions
 - Follows existing project patterns (naming, structure, error handling)
 - No debug code left behind (console.log, print, debugger, TODO/FIXME)
