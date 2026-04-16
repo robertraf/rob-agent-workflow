@@ -1,19 +1,27 @@
-name: Validate Skills
+name: Validate Plugin
 
 on:
   pull_request:
     branches: [main, master, develop]
     paths:
       - 'skills/**'
+      - 'agents/**'
+      - 'hooks/**'
+      - '.claude-plugin/**'
+      - 'settings.json'
       - 'tests/validate-skills.sh'
   push:
     branches: [main, master, develop]
     paths:
       - 'skills/**'
+      - 'agents/**'
+      - 'hooks/**'
+      - '.claude-plugin/**'
+      - 'settings.json'
       - 'tests/validate-skills.sh'
 
 jobs:
-  validate:
+  validate-skills:
     name: Skill Guide Compliance
     runs-on: ubuntu-latest
 
@@ -23,3 +31,106 @@ jobs:
 
       - name: Run skill validation
         run: bash tests/validate-skills.sh
+
+  validate-plugin:
+    name: Plugin Manifest
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate plugin.json schema
+        run: |
+          # Verify plugin.json exists and is valid JSON
+          if [ ! -f .claude-plugin/plugin.json ]; then
+            echo "ERROR: .claude-plugin/plugin.json not found"
+            exit 1
+          fi
+          python3 -c "import json; json.load(open('.claude-plugin/plugin.json'))"
+          echo "✓ plugin.json is valid JSON"
+
+          # Check required fields
+          NAME=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json')).get('name', ''))")
+          if [ -z "$NAME" ]; then
+            echo "ERROR: plugin.json missing required 'name' field"
+            exit 1
+          fi
+          echo "✓ plugin name: $NAME"
+
+          # Check version exists
+          VERSION=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json')).get('version', ''))")
+          if [ -z "$VERSION" ]; then
+            echo "WARNING: plugin.json missing 'version' field"
+          else
+            echo "✓ plugin version: $VERSION"
+          fi
+
+      - name: Validate marketplace.json schema
+        run: |
+          if [ ! -f .claude-plugin/marketplace.json ]; then
+            echo "No marketplace.json found — skipping"
+            exit 0
+          fi
+          python3 -c "import json; json.load(open('.claude-plugin/marketplace.json'))"
+          echo "✓ marketplace.json is valid JSON"
+
+      - name: Validate hooks.json schema
+        run: |
+          if [ ! -f hooks/hooks.json ]; then
+            echo "No hooks/hooks.json found — skipping"
+            exit 0
+          fi
+          python3 -c "import json; json.load(open('hooks/hooks.json'))"
+          echo "✓ hooks/hooks.json is valid JSON"
+
+      - name: Validate settings.json schema
+        run: |
+          if [ ! -f settings.json ]; then
+            echo "No settings.json found — skipping"
+            exit 0
+          fi
+          python3 -c "import json; json.load(open('settings.json'))"
+          echo "✓ settings.json is valid JSON"
+
+      - name: Check plugin structure
+        run: |
+          ERRORS=0
+
+          # Ensure components are NOT inside .claude-plugin/
+          for dir in skills commands agents hooks; do
+            if [ -d ".claude-plugin/$dir" ]; then
+              echo "ERROR: $dir/ must be at plugin root, not inside .claude-plugin/"
+              ERRORS=$((ERRORS + 1))
+            fi
+          done
+
+          # Ensure skills/ exists at root
+          if [ ! -d "skills" ]; then
+            echo "ERROR: skills/ directory not found at plugin root"
+            ERRORS=$((ERRORS + 1))
+          else
+            echo "✓ skills/ directory exists"
+          fi
+
+          # Ensure agents/ exists at root
+          if [ ! -d "agents" ]; then
+            echo "WARNING: agents/ directory not found"
+          else
+            echo "✓ agents/ directory exists"
+          fi
+
+          # Check hook scripts are executable
+          if [ -d "skills" ]; then
+            for script in $(find skills -name "*.sh" 2>/dev/null); do
+              if [ ! -x "$script" ]; then
+                echo "WARNING: $script is not executable (chmod +x)"
+              fi
+            done
+          fi
+
+          if [ $ERRORS -gt 0 ]; then
+            echo "FAIL: $ERRORS structural error(s) found"
+            exit 1
+          fi
+          echo "✓ Plugin structure is valid"
