@@ -102,7 +102,7 @@ Reference: "The Complete Guide to Building Skills for Claude" — Ch.3, p.15
 
 ## Orchestration
 
-### /sdd
+### /run
 
 **Should trigger:**
 - "New feature: add user profiles"

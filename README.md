@@ -35,7 +35,7 @@ By the time the agent writes code, it has everything it needs. No guessing.
 | 5 | `/review` | Code review — CHECK. Bugs, security, performance, conventions before shipping. |
 | 6 | `/ship` | Commit + push + PR — DELIVER. Conventional commits. PR via `gh pr create`. |
 
-Use `/sdd` to orchestrate all 6 phases in a single pipeline with quality gates.
+Use `/sdd:run` to orchestrate all 6 phases in a single pipeline with quality gates.
 
 ```mermaid
 sequenceDiagram
@@ -125,7 +125,7 @@ Subagents that provide adversarial review at pipeline gates. They run on Sonnet 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
 - `gh` CLI authenticated (`gh auth login`)
 
-### As a plugin (recommended)
+### Install as plugin
 
 Add this repo as a marketplace, then install:
 
@@ -140,22 +140,7 @@ Or test locally during development:
 claude --plugin-dir /path/to/rob-agent-workflow
 ```
 
-Skills will be namespaced: `/sdd:spec`, `/sdd:plan`, `/sdd:implement`, etc.
-
-### Manual install (legacy)
-
-```bash
-git clone https://github.com/h4b-dev/rob-agent-workflow.git
-cd rob-agent-workflow
-./install.sh
-```
-
-This symlinks each skill directory into `~/.claude/skills/`. Skills are available as `/spec`, `/plan`, etc. (without namespace).
-
-```bash
-./install.sh --dry-run   # Preview symlinks without changes
-./install.sh --force     # Overwrite existing skills
-```
+Skills are namespaced: `/sdd:run`, `/sdd:spec`, `/sdd:plan`, `/sdd:implement`, etc.
 
 ### Recommended permissions
 
@@ -178,17 +163,8 @@ If you want to pre-approve common operations, add these to your project or user 
 
 ### Uninstall
 
-**Plugin:**
 ```
 /plugin uninstall sdd@rob-agent-workflow
-```
-
-**Manual:**
-```bash
-for skill in ~/.claude/skills/{spec,plan,tasks,implement,review,ship,sdd,migrate,review-migration,sync-config,team-review,team-implement,team-debug}; do
-  rm -f "$skill"
-done
-rm -rf ~/.claude/agents/{spec-reviewer,plan-reviewer}.md
 ```
 
 ---
@@ -198,7 +174,7 @@ rm -rf ~/.claude/agents/{spec-reviewer,plan-reviewer}.md
 ### Full SDD Pipeline
 
 ```
-/sdd
+/sdd:run
 
 As a user, I want to authenticate with my Google or GitHub account
 so that I can access the platform without creating a separate password.
@@ -208,7 +184,7 @@ The agent runs all 6 phases with quality gates. User approval required after spe
 
 ```mermaid
 flowchart TD
-    Start(["/sdd + user story"]) --> Spec["/spec — Write specification"]
+    Start(["/sdd:run + user story"]) --> Spec["/spec — Write specification"]
     Spec --> SpecReview{"spec-reviewer\n(optional)"}
     SpecReview --> SpecGate{User approves spec?}
     SpecGate -- No --> Spec
@@ -247,8 +223,8 @@ Use individual skills when you don't need the full pipeline:
 
 | Situation | Use |
 |-----------|-----|
-| New feature from scratch | `/sdd` |
-| Complex multi-file change | `/sdd` |
+| New feature from scratch | `/sdd:run` |
+| Complex multi-file change | `/sdd:run` |
 | Already have a spec from PM | Start at `/plan` |
 | Already have a plan | Start at `/tasks` |
 | Quick bug fix | `/implement` → `/review` |
@@ -390,7 +366,7 @@ metadata:
 3. Include YAML frontmatter with name, description (trigger + negative triggers), and metadata
 4. Keep skills **language and framework agnostic**
 5. For agent team skills, follow conventions in `.claude/rules/agent-teams.md` (file ownership, team sizing, cleanup)
-6. Test with `./install.sh --dry-run`
+6. Test with `claude --plugin-dir .`
 7. Submit a PR
 
 ---

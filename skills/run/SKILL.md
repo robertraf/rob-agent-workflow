@@ -1,9 +1,9 @@
 ---
-name: sdd
+name: run
 description: >
   Orchestrates the complete Spec Driven Development pipeline: spec -> plan -> tasks ->
   implement -> review -> ship. Use when user says "new feature", "full development cycle",
-  "sdd", "build this end to end", "start feature", or provides a user story / PRD to
+  "run", "build this end to end", "start feature", or provides a user story / PRD to
   implement from scratch. Do NOT use for quick fixes or single-file changes — use
   individual phase skills instead.
 argument-hint: "[feature description or user story]"
@@ -14,7 +14,7 @@ metadata:
   tags: [sdd, pipeline, orchestration, workflow]
 ---
 
-# /sdd
+# /run
 
 You are orchestrating the complete Spec Driven Development pipeline:
 
@@ -245,14 +245,14 @@ Team mode requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to be enabled.
 
 ---
 
-## When to use /sdd vs individual skills
+## When to use /run vs individual skills
 
 | Situation | Use |
 |-----------|-----|
-| New feature from scratch | `/sdd` |
-| Complex multi-file change | `/sdd` |
-| Legacy codebase, unclear domain | `/sdd` |
-| Large feature with parallel tasks | `/sdd` with team mode |
+| New feature from scratch | `/run` |
+| Complex multi-file change | `/run` |
+| Legacy codebase, unclear domain | `/run` |
+| Large feature with parallel tasks | `/run` with team mode |
 | Quick bug fix | `/implement` directly |
 | Config change, dependency update | `/ship` directly |
 | Already have a spec from PM | Start at `/plan` |
@@ -268,7 +268,7 @@ These are common failure modes when orchestrating the full pipeline. Watch for t
 - **Context loss between phases.** By Phase 4, the spec details from Phase 1 may have scrolled out of context. If you're unsure about a requirement, re-read the spec — don't guess from memory.
 - **Scope creep during implementation.** A task says "add validation" and Claude also refactors the surrounding code, adds logging, and improves error messages. Each phase's scope was defined earlier — stick to it.
 - **Skipping review because "I just wrote it."** The author is the worst reviewer. Phase 5 exists precisely because the implementing agent has blind spots about its own code.
-- **Using /sdd for simple changes.** A one-file bug fix does not need 6 phases. The "When to use" table exists for a reason — recommend the right tool.
+- **Using /run for simple changes.** A one-file bug fix does not need 6 phases. The "When to use" table exists for a reason — recommend the right tool.
 - **Losing the issue number.** The branch name and issue number from Phase 3 are needed in Phase 6 for `Closes #N`. Track them explicitly through the pipeline.
 - **Stale issue and PR descriptions.** The issue is created in Phase 3 before any code is written, and the PR is created in Phase 6 at a point-in-time snapshot. If implementation deviates from the plan, or review feedback triggers changes, these descriptions become outdated. Always refresh descriptions at Phase 4 completion (issue) and after any post-PR commits (PR).
 

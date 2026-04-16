@@ -204,12 +204,12 @@ Then:
 
 ## Orchestration
 
-### /sdd
+### /run
 
 **Test 1: Full pipeline execution with gates**
 ```
 Given: User provides a feature description
-When: /sdd skill executes
+When: /run skill executes
 Then:
   - Phase 1 (Spec) executes and waits for user approval
   - Phase 2 (Plan) executes only after spec approval
