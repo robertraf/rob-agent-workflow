@@ -1,5 +1,5 @@
 ---
-globs: skills/sdd/**
+globs: skills/run/**
 ---
 
 # SDD Workflow Rules

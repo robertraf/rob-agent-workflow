@@ -13,7 +13,7 @@ A collection of skills that implement a complete AI-assisted development cycle b
 
 **Orchestrated pipeline (all phases with quality gates):**
 ```
-/sdd
+/sdd:run
 ```
 
 **Migration workflow:**
@@ -39,7 +39,7 @@ Each skill lives in `skills/{skill-name}/SKILL.md`. Skills use YAML frontmatter 
 /spec → /plan → /tasks → /implement → /review → /ship
 ```
 
-Orchestrated: `/sdd` runs all phases with quality gates. See `.claude/rules/sdd-workflow.md` for phase gate rules.
+Orchestrated: `/sdd:run` runs all phases with quality gates. See `.claude/rules/sdd-workflow.md` for phase gate rules.
 
 ## Skills
 
@@ -51,7 +51,7 @@ Orchestrated: `/sdd` runs all phases with quality gates. See `.claude/rules/sdd-
 | `/implement` | BUILD — TDD per task (Red → Green → Refactor) |
 | `/review` | CHECK — code review before shipping |
 | `/ship` | DELIVER — conventional commits + PR via `gh` |
-| `/sdd` | Full pipeline orchestrator |
+| `/sdd:run` | Full pipeline orchestrator |
 | `/migrate` | Batch pattern migration |
 | `/review-migration` | Validate completed migrations |
 | `/sync-config` | Sync CLAUDE.md across projects |
@@ -79,6 +79,7 @@ Orchestrated: `/sdd` runs all phases with quality gates. See `.claude/rules/sdd-
 ## Testing changes locally
 
 ```bash
-./install.sh --dry-run   # verify symlinks without changes
-./install.sh --force     # reinstall all skills
+claude --plugin-dir .          # test plugin locally
+claude plugin validate .       # validate plugin manifest
+bash tests/validate-skills.sh  # validate skill structure
 ```

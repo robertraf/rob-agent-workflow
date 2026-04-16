@@ -294,27 +294,13 @@ These are common failure modes when shipping. Watch for them:
 
 ---
 
-## On-demand hook
+## Automatic safety hook
 
-This skill includes a PreToolUse hook script that blocks dangerous git operations:
+This plugin includes a PreToolUse hook that automatically blocks dangerous git operations:
 
-```
-scripts/block-dangerous-git.sh
-```
+- `git push --force`
+- `git reset --hard`
+- `git add .` / `git add -A`
+- `--no-verify`
 
-Blocks: `git push --force`, `git reset --hard`, `git add .`, `--no-verify`.
-
-To activate it project-wide, add to your `settings.json`:
-
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": ["skills/ship/scripts/block-dangerous-git.sh"]
-      }
-    ]
-  }
-}
-```
+The hook is active whenever the plugin is enabled — no manual configuration needed.

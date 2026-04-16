@@ -40,7 +40,7 @@ If `$ARGUMENTS` is empty, ask the user to provide:
 Run the bundled residual-check script:
 
 ```bash
-bash scripts/check-residual-patterns.sh "<old-pattern>" "<scope>" "<ext>"
+bash ${CLAUDE_SKILL_DIR}/scripts/check-residual-patterns.sh "<old-pattern>" "<scope>" "<ext>"
 ```
 
 If the script is not available, fall back to:

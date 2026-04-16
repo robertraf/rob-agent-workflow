@@ -35,7 +35,7 @@ By the time the agent writes code, it has everything it needs. No guessing.
 | 5 | `/review` | Code review — CHECK. Bugs, security, performance, conventions before shipping. |
 | 6 | `/ship` | Commit + push + PR — DELIVER. Conventional commits. PR via `gh pr create`. |
 
-Use `/sdd` to orchestrate all 6 phases in a single pipeline with quality gates.
+Use `/sdd:run` to orchestrate all 6 phases in a single pipeline with quality gates.
 
 ```mermaid
 sequenceDiagram
@@ -125,33 +125,58 @@ Subagents that provide adversarial review at pipeline gates. They run on Sonnet 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
 - `gh` CLI authenticated (`gh auth login`)
 
-### Install
+### Install as plugin
 
-```bash
-git clone https://github.com/robertraf/rob-agent-workflow.git
-cd rob-agent-workflow
-./install.sh
+Add this repo as a marketplace, then install:
+
+```
+/plugin marketplace add h4b-dev/rob-agent-workflow
+/plugin install sdd@rob-agent-workflow
 ```
 
-This symlinks each skill directory into `~/.claude/skills/`.
-
-### Options
+Or test locally during development:
 
 ```bash
-./install.sh --dry-run   # Preview symlinks without changes
-./install.sh --force     # Overwrite existing skills
+claude --plugin-dir /path/to/rob-agent-workflow
 ```
+
+Skills are namespaced: `/sdd:run`, `/sdd:spec`, `/sdd:plan`, `/sdd:implement`, etc.
+
+### Recommended settings
+
+Plugins cannot ship permissions or environment variables. Add these to your project or user `settings.json` for a smoother experience:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh issue:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh api:*)",
+      "Bash(git checkout:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(git rebase -i *)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  }
+}
+```
+
+> **Note:** The plugin ships an automatic PreToolUse hook that blocks `git push --force`, `git reset --hard`, `git add .`, and `--no-verify`. The deny rules above are a defense-in-depth complement. The `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` env var is required for `/sdd:team-*` skills.
 
 ### Uninstall
 
-```bash
-# Remove all skills
-for skill in ~/.claude/skills/{spec,plan,tasks,implement,review,ship,sdd,migrate,review-migration,sync-config,team-review,team-implement,team-debug}; do
-  rm -f "$skill"
-done
-
-# Remove agents
-rm -rf ~/.claude/agents/{spec-reviewer,plan-reviewer}.md
+```
+/plugin uninstall sdd@rob-agent-workflow
 ```
 
 ---
@@ -161,7 +186,7 @@ rm -rf ~/.claude/agents/{spec-reviewer,plan-reviewer}.md
 ### Full SDD Pipeline
 
 ```
-/sdd
+/sdd:run
 
 As a user, I want to authenticate with my Google or GitHub account
 so that I can access the platform without creating a separate password.
@@ -171,7 +196,7 @@ The agent runs all 6 phases with quality gates. User approval required after spe
 
 ```mermaid
 flowchart TD
-    Start(["/sdd + user story"]) --> Spec["/spec — Write specification"]
+    Start(["/sdd:run + user story"]) --> Spec["/spec — Write specification"]
     Spec --> SpecReview{"spec-reviewer\n(optional)"}
     SpecReview --> SpecGate{User approves spec?}
     SpecGate -- No --> Spec
@@ -210,8 +235,8 @@ Use individual skills when you don't need the full pipeline:
 
 | Situation | Use |
 |-----------|-----|
-| New feature from scratch | `/sdd` |
-| Complex multi-file change | `/sdd` |
+| New feature from scratch | `/sdd:run` |
+| Complex multi-file change | `/sdd:run` |
 | Already have a spec from PM | Start at `/plan` |
 | Already have a plan | Start at `/tasks` |
 | Quick bug fix | `/implement` → `/review` |
@@ -353,7 +378,7 @@ metadata:
 3. Include YAML frontmatter with name, description (trigger + negative triggers), and metadata
 4. Keep skills **language and framework agnostic**
 5. For agent team skills, follow conventions in `.claude/rules/agent-teams.md` (file ownership, team sizing, cleanup)
-6. Test with `./install.sh --dry-run`
+6. Test with `claude --plugin-dir .`
 7. Submit a PR
 
 ---
