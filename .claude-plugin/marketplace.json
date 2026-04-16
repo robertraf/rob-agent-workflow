@@ -1,0 +1,14 @@
+{
+  "name": "rob-agent-workflow",
+  "owner": {
+    "name": "Roberto Ramirez"
+  },
+  "plugins": [
+    {
+      "name": "sdd",
+      "source": "./",
+      "description": "Spec Driven Development pipeline — skills for spec, plan, tasks, implement, review, ship, and agent team workflows",
+      "version": "1.0.0"
+    }
+  ]
+}

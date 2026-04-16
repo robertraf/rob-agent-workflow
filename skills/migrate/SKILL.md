@@ -40,7 +40,7 @@ If `$ARGUMENTS` is empty, ask the user to provide:
 Identify all files containing the source pattern. Run the bundled scan script:
 
 ```bash
-bash scripts/scan-pattern.sh "<source-pattern>" "<scope>" "<ext>"
+bash ${CLAUDE_SKILL_DIR}/scripts/scan-pattern.sh "<source-pattern>" "<scope>" "<ext>"
 ```
 
 If the script is not available, fall back to:
@@ -117,7 +117,7 @@ If tests fail:
 After every 5 files, run the bundled validation script:
 
 ```bash
-bash scripts/validate-migration.sh "<old-pattern>" "<scope>" "<ext>"
+bash ${CLAUDE_SKILL_DIR}/scripts/validate-migration.sh "<old-pattern>" "<scope>" "<ext>"
 ```
 
 This runs a residual check, build, and full test suite. If any step fails, stop and fix before continuing.

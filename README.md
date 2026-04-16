@@ -125,32 +125,69 @@ Subagents that provide adversarial review at pipeline gates. They run on Sonnet 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
 - `gh` CLI authenticated (`gh auth login`)
 
-### Install
+### As a plugin (recommended)
+
+Add this repo as a marketplace, then install:
+
+```
+/plugin marketplace add h4b-dev/rob-agent-workflow
+/plugin install sdd@rob-agent-workflow
+```
+
+Or test locally during development:
 
 ```bash
-git clone https://github.com/robertraf/rob-agent-workflow.git
+claude --plugin-dir /path/to/rob-agent-workflow
+```
+
+Skills will be namespaced: `/sdd:spec`, `/sdd:plan`, `/sdd:implement`, etc.
+
+### Manual install (legacy)
+
+```bash
+git clone https://github.com/h4b-dev/rob-agent-workflow.git
 cd rob-agent-workflow
 ./install.sh
 ```
 
-This symlinks each skill directory into `~/.claude/skills/`.
-
-### Options
+This symlinks each skill directory into `~/.claude/skills/`. Skills are available as `/spec`, `/plan`, etc. (without namespace).
 
 ```bash
 ./install.sh --dry-run   # Preview symlinks without changes
 ./install.sh --force     # Overwrite existing skills
 ```
 
+### Recommended permissions
+
+If you want to pre-approve common operations, add these to your project or user `settings.json`:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh issue:*)",
+      "Bash(gh pr:*)",
+      "Bash(git checkout:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
+```
+
 ### Uninstall
 
+**Plugin:**
+```
+/plugin uninstall sdd@rob-agent-workflow
+```
+
+**Manual:**
 ```bash
-# Remove all skills
 for skill in ~/.claude/skills/{spec,plan,tasks,implement,review,ship,sdd,migrate,review-migration,sync-config,team-review,team-implement,team-debug}; do
   rm -f "$skill"
 done
-
-# Remove agents
 rm -rf ~/.claude/agents/{spec-reviewer,plan-reviewer}.md
 ```
 

@@ -1,0 +1,11 @@
+{
+  "name": "sdd",
+  "description": "Spec Driven Development pipeline — skills for spec, plan, tasks, implement, review, ship, and agent team workflows",
+  "version": "1.0.0",
+  "author": {
+    "name": "Roberto Ramirez"
+  },
+  "repository": "https://github.com/h4b-dev/rob-agent-workflow",
+  "license": "MIT",
+  "keywords": ["sdd", "tdd", "spec", "plan", "workflow", "agent-teams"]
+}
