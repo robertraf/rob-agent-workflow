@@ -147,20 +147,66 @@ Subagents that provide adversarial review at pipeline gates. They run on Sonnet 
 
 ### Install as plugin
 
-Add this repo as a marketplace, then install:
+This repo is its own Claude Code marketplace (`.claude-plugin/marketplace.json` at the root). Add the marketplace, then install the `sdd` plugin.
+
+**From inside Claude Code (slash commands):**
 
 ```
 /plugin marketplace add h4b-dev/rob-agent-workflow
 /plugin install sdd@rob-agent-workflow
 ```
 
-Or test locally during development:
+**From the CLI:**
+
+```bash
+claude plugin marketplace add h4b-dev/rob-agent-workflow
+claude plugin install sdd@rob-agent-workflow            # default scope: user
+# or scope it to the current project / workspace:
+claude plugin install sdd@rob-agent-workflow -s project
+claude plugin install sdd@rob-agent-workflow -s local
+```
+
+Scopes:
+- `user` (default) — available in every project for this OS user.
+- `project` — committed via `.claude/` for the current repo.
+- `local` — tied to a specific checkout, not shared.
+
+Or test locally during development without installing:
 
 ```bash
 claude --plugin-dir /path/to/rob-agent-workflow
 ```
 
 Skills are namespaced: `/sdd:run`, `/sdd:spec`, `/sdd:plan`, `/sdd:implement`, etc.
+
+### Update the plugin
+
+The plugin follows semver; `.claude-plugin/plugin.json` is bumped on every feature release. Run:
+
+```bash
+# update this plugin (use the same scope you installed it at)
+claude plugin update sdd@rob-agent-workflow -s <user|project|local>
+
+# or update everything at once
+claude plugin update
+```
+
+Check the installed scope and version first if unsure:
+
+```bash
+claude plugin list
+```
+
+Restart Claude Code after an update for the new skills to load.
+
+### Enable / disable
+
+A plugin can be installed but inactive. `claude plugin list` shows `Status: ✘ disabled` in that case — Claude Code will not load its skills until you enable it:
+
+```bash
+claude plugin enable sdd@rob-agent-workflow -s <scope>
+claude plugin disable sdd@rob-agent-workflow -s <scope>
+```
 
 ### Recommended settings
 
@@ -195,9 +241,22 @@ Plugins cannot ship permissions or environment variables. Add these to your proj
 
 ### Uninstall
 
+**From inside Claude Code:**
+
 ```
 /plugin uninstall sdd@rob-agent-workflow
 ```
+
+**From the CLI (pass the scope it was installed at):**
+
+```bash
+claude plugin uninstall sdd@rob-agent-workflow -s <user|project|local>
+
+# optionally remove the marketplace entry too
+claude plugin marketplace remove rob-agent-workflow
+```
+
+Pass `--keep-data` to preserve the plugin's persistent data under `~/.claude/plugins/data/`.
 
 ---
 
