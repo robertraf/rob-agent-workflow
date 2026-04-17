@@ -15,10 +15,10 @@ When you tell an agent "add a feature to manage items from the backoffice," it h
 SDD fixes this by separating **what** to build from **how** to build it, then breaking work into self-contained tasks:
 
 ```
-Specify → Plan → Tasks → Implement → Review → Ship
+Specify → Plan → Tasks → Implement → Review → Ship → Close-loop
 ```
 
-By the time the agent writes code, it has everything it needs. No guessing.
+By the time the agent writes code, it has everything it needs. No guessing. After merge, a final close-loop phase archives lessons into a per-repo knowledge base so the next feature starts smarter.
 
 ---
 
@@ -33,9 +33,12 @@ By the time the agent writes code, it has everything it needs. No guessing.
 | 3 | `/tasks` | Task breakdown — DIVIDE. Small, ordered, self-contained tasks. Creates GitHub issue + branch via `gh`. |
 | 4 | `/implement` | TDD implementation — BUILD. Red → Green → Refactor, one task at a time. |
 | 5 | `/review` | Code review — CHECK. Bugs, security, performance, conventions before shipping. |
-| 6 | `/ship` | Commit + push + PR — DELIVER. Conventional commits. PR via `gh pr create`. |
+| 6 | `/ship` | Commit + push + PR — DELIVER. Conventional commits. PR via `gh pr create`. Optional wiki preliminary ingest. |
+| 7 | `/sdd:wiki-close-loop` | Post-merge CLOSE-LOOP. Archive review findings and lessons learned into the repo wiki. Manual by design. |
 
-Use `/sdd:run` to orchestrate all 6 phases in a single pipeline with quality gates.
+Use `/sdd:run` to orchestrate phases 1-6 in a single pipeline with quality gates. Phase 7 stays manual — nothing is written to the wiki without explicit confirmation.
+
+**`/ship` is not terminal.** The PR is a live artifact until merge. Review feedback, CI failures, and post-review commits are expected between `/ship` and the actual merge.
 
 ```mermaid
 sequenceDiagram
@@ -82,7 +85,24 @@ sequenceDiagram
 
     User->>Ship: Ship it
     Ship->>User: Committed + PR created
+    Ship-->>User: Ingest spec/plan/tasks to .wiki/? (optional)
+
+    Note over User,Ship: PR is live — review, CI, post-review commits happen here
+
+    User->>User: PR merges
+    User-->>User: /sdd:wiki-close-loop (optional, post-merge)
 ```
+
+### Knowledge Base (Wiki)
+
+A per-repo `.wiki/` directory accumulates high-value SDD artifacts so future sessions consult prior work instead of rediscovering context. Everything is opt-in — the wiki is never written without explicit user confirmation.
+
+| Skill | What it does |
+|-------|--------------|
+| `/sdd:wiki-ingest` | Write SDD artifacts to `.wiki/`. `--preliminary` (spec/plan/tasks) or `--final` (review findings/lessons). Delegated from `/ship` and `/sdd:wiki-close-loop`. |
+| `/sdd:wiki-close-loop` | Post-merge: gather review comments + post-review commits via `gh`, then write final pages cross-linked to the preliminary entries. |
+
+`/spec` and `/plan` automatically consult the wiki before interviewing the user — if a matching prior spec or plan exists, it is surfaced for reuse. Absence of `.wiki/` is a graceful no-op. See `.claude/rules/wiki-conventions.md` for the full schema.
 
 ### Migration Workflow
 
@@ -243,6 +263,8 @@ Use individual skills when you don't need the full pipeline:
 | Config change | `/ship` directly |
 | Pre-ship sanity check | `/review` directly |
 | Batch migration | `/migrate` → `/review-migration` |
+| Archive lessons after merge | `/sdd:wiki-close-loop` |
+| New feature in a repo with prior work | `/sdd:run` (Step 0 of `/spec` and `/plan` will surface relevant wiki pages) |
 | Large or critical PR | `/team-review` |
 | 3+ independent parallel tasks | `/team-implement` |
 | Bug with multiple possible causes | `/team-debug` |
