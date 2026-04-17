@@ -10,6 +10,7 @@ on:
       - '.claude-plugin/**'
       - 'settings.json'
       - 'tests/validate-skills.sh'
+      - '.github/workflows/validate-skills.yml'
   push:
     branches: [main, master, develop]
     paths:
@@ -19,6 +20,7 @@ on:
       - '.claude-plugin/**'
       - 'settings.json'
       - 'tests/validate-skills.sh'
+      - '.github/workflows/validate-skills.yml'
 
 jobs:
   validate-skills:
@@ -92,6 +94,58 @@ jobs:
           fi
           python3 -c "import json; json.load(open('settings.json'))"
           echo "✓ settings.json is valid JSON"
+
+      - name: Check version bumped when plugin files change
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -e
+          # Ensure we have the base commit locally (checkout@v4 is shallow by default).
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+
+          CHANGED=$(git diff --name-only "$BASE_SHA" HEAD -- \
+            skills agents hooks .claude-plugin settings.json || true)
+
+          if [ -z "$CHANGED" ]; then
+            echo "No plugin files changed — version bump not required."
+            exit 0
+          fi
+
+          echo "Changed plugin files:"
+          echo "$CHANGED"
+
+          HEAD_VERSION=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json')).get('version', ''))")
+          BASE_VERSION=$(git show "$BASE_SHA:.claude-plugin/plugin.json" 2>/dev/null \
+            | python3 -c "import json,sys; print(json.load(sys.stdin).get('version', ''))" \
+            || echo "")
+
+          echo "Base version: $BASE_VERSION"
+          echo "Head version: $HEAD_VERSION"
+
+          if [ -z "$HEAD_VERSION" ]; then
+            echo "ERROR: plugin.json missing 'version' field"
+            exit 1
+          fi
+
+          if [ "$HEAD_VERSION" = "$BASE_VERSION" ]; then
+            echo "ERROR: plugin files changed but .claude-plugin/plugin.json version was not bumped."
+            echo "       Bump 'version' in .claude-plugin/plugin.json (semver)."
+            exit 1
+          fi
+
+          # Semver sanity check: HEAD must be strictly greater than BASE.
+          BASE_VERSION="$BASE_VERSION" HEAD_VERSION="$HEAD_VERSION" python3 <<'PY'
+          import os, sys
+          def parse(v):
+              return tuple(int(x) for x in v.split("-")[0].split(".")) if v else (0,)
+          base = parse(os.environ.get("BASE_VERSION", ""))
+          head = parse(os.environ["HEAD_VERSION"])
+          if head <= base:
+              print(f"ERROR: version must increase ({base} -> {head})")
+              sys.exit(1)
+          print(f"OK: version bumped {os.environ.get('BASE_VERSION','')} -> {os.environ['HEAD_VERSION']}")
+          PY
 
       - name: Check plugin structure
         run: |
