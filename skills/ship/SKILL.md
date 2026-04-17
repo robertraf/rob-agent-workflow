@@ -270,6 +270,22 @@ gh pr edit <pr-number> --body "<updated body>"
 
 ---
 
+## Step 9 — Wiki ingestion prompt (optional)
+
+`/ship` is **not terminal.** The PR is a live artifact until merge — review feedback, CI fixes, and follow-up commits are expected. Still, the spec, plan, and tasks-summary produced earlier in this session are stable now and worth archiving to the repo-scoped wiki for future sessions to consult.
+
+Ask the user:
+
+> "Ingest this session's spec/plan/tasks to `.wiki/` for future consultation?"
+
+- If the user accepts, invoke `/sdd:wiki-ingest --preliminary`. That skill handles initialization, confirmation, collision, and file writes.
+- If the user declines, exit cleanly — `.wiki/` stays untouched.
+- If there is no `.wiki/` directory and no explicit user consent, do nothing. Ingestion is always opt-in.
+
+**Remember:** the *final* wiki entry (review findings and lessons learned) is written post-merge via `/sdd:wiki-close-loop`, not here. Skipping Step 9 does not prevent that later step.
+
+---
+
 ## Gotchas
 
 These are common failure modes when shipping. Watch for them:
@@ -282,6 +298,8 @@ These are common failure modes when shipping. Watch for them:
 - **Shipping without running tests first.** Claude sometimes assumes tests pass because they passed during implementation. Dependencies, environment, or other changes may have broken them since. Always re-run before shipping.
 - **Pushing to the wrong repository.** In multi-repo projects, always verify `git remote get-url origin` before pushing. A push to the wrong remote creates duplicate branches and confusion. Use absolute paths for all git operations when working across repos.
 - **Writing commits or PR descriptions in the user's language.** Even if the user communicates in Spanish, Portuguese, or another language, all commit messages, PR titles, and PR bodies must be in English. Git history is the shared record — it must be universally readable.
+- **Treating `/ship` as the end of the workflow.** It is not. The PR still needs review, CI, and potentially post-review commits. After merge, run `/sdd:wiki-close-loop` to consolidate review findings and lessons into the wiki. See `.claude/rules/sdd-workflow.md` Phase 7.
+- **Auto-ingesting without asking.** Step 9 must prompt the user. Silent ingestion defeats the opt-in design and may archive specs the user didn't intend to publish.
 
 ---
 
