@@ -21,14 +21,17 @@ teardown_tmp() {
   rm -rf "$TMPDIR"
 }
 
-# Seed a .wiki/index.md with some sample entries
+# Seed a .wiki/index.md with some sample entries.
+# Note: each entry's one-liner uses only terms that appear there (no duplication with the link text)
+# so the ranking test can assert on score differences.
 seed_wiki() {
   mkdir -p .wiki
   cat > .wiki/index.md <<'EOF'
 # Wiki Index
 
 ## Specs
-- [User authentication renewal](spec-2026-03-12-user-auth-renewal.md) — JWT refresh flow (2026-03-12, PR #42)
+- [User authentication renewal](spec-2026-03-12-user-auth-renewal.md) — rotating refresh tokens (2026-03-12, PR #42)
+- [Generic authentication overview](spec-2026-01-05-auth-overview.md) — baseline login contract (2026-01-05, PR #10)
 - [Payment processing](spec-2026-02-01-payment-processing.md) — Stripe integration for checkout (2026-02-01, PR #30)
 
 ## Plans
@@ -82,12 +85,22 @@ teardown_tmp
 echo "Test: ranks by token match count"
 setup_tmp
 seed_wiki
-# "authentication" hits entries containing "authentication"; "renewal" narrows further
+# Expected scoring:
+#   spec user-auth-renewal:  matches authentication + renewal → score 2
+#   plan user-auth-renewal:  matches authentication + renewal → score 2
+#   spec auth-overview:      matches authentication only     → score 1
+#   payment/checkout entries: 0
+# Score-2 entries must come before the score-1 entry.
 OUT=$(bash "$SCRIPT" authentication renewal 2>/dev/null)
 rc=$?
 [[ $rc -eq 0 ]] && pass "exit 0 for multi-token" || fail "expected exit 0, got $rc"
-FIRST=$(echo "$OUT" | head -1)
-echo "$FIRST" | grep -q "renewal" && pass "highest-ranked result contains 'renewal'" || fail "rank order wrong: $FIRST"
+LINE_COUNT=$(echo "$OUT" | wc -l | tr -d ' ')
+[[ "$LINE_COUNT" == "3" ]] && pass "returns all 3 matching entries" || fail "expected 3 lines, got $LINE_COUNT"
+RENEWAL_POSITIONS=$(echo "$OUT" | grep -n "renewal" | cut -d: -f1 | tr '\n' ' ')
+OVERVIEW_POSITION=$(echo "$OUT" | grep -n "auth-overview" | cut -d: -f1)
+[[ "$RENEWAL_POSITIONS" == "1 2 " && "$OVERVIEW_POSITION" == "3" ]] \
+  && pass "score-2 entries rank before score-1 entry" \
+  || fail "rank order wrong: renewal positions=[$RENEWAL_POSITIONS] overview position=[$OVERVIEW_POSITION]"
 teardown_tmp
 
 # Test 6: tokens shorter than 4 chars are ignored

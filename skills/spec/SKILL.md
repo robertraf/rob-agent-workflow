@@ -40,7 +40,7 @@ If `$ARGUMENTS` is empty, ask the user to describe the feature, change, or bug t
 Before interviewing the user, check the repo-scoped wiki for prior specs on related topics. This avoids redoing work already captured in past sessions.
 
 ```bash
-bash skills/wiki-ingest/scripts/wiki-query.sh <keywords from $ARGUMENTS>
+bash "${CLAUDE_PLUGIN_ROOT}/skills/wiki-ingest/scripts/wiki-query.sh" <keywords from $ARGUMENTS>
 ```
 
 Extract 3-6 meaningful keywords from `$ARGUMENTS` (skip fluff). Run the query:

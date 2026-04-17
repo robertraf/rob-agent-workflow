@@ -40,7 +40,7 @@ If `$ARGUMENTS` is empty and no spec is in context, ask the user to paste the sp
 Before reading the codebase, check the repo-scoped wiki for prior plans on related topics. A past plan may already describe the technical approach — reusing it avoids rediscovering architecture decisions.
 
 ```bash
-bash skills/wiki-ingest/scripts/wiki-query.sh <keywords from the spec>
+bash "${CLAUDE_PLUGIN_ROOT}/skills/wiki-ingest/scripts/wiki-query.sh" <keywords from the spec>
 ```
 
 Extract 3-6 meaningful keywords from the spec in context (feature name, major components, domain terms). Run the query:

@@ -57,7 +57,7 @@ You may find 0-3 preliminary pages (spec, plan, tasks-summary). Record their fil
 
 If no preliminary page exists, ask the user whether to continue with a standalone final ingest (no cross-links) or to abort.
 
-If `.wiki/` does not exist, run `bash skills/wiki-ingest/scripts/wiki-init.sh` first.
+If `.wiki/` does not exist, run `bash "${CLAUDE_PLUGIN_ROOT}/skills/wiki-ingest/scripts/wiki-init.sh"` first.
 
 ---
 

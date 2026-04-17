@@ -1,5 +1,5 @@
 ---
-globs: skills/run/**
+globs: skills/run/** skills/spec/** skills/plan/** skills/ship/** skills/wiki-ingest/** skills/wiki-close-loop/**
 ---
 
 # SDD Workflow Rules
