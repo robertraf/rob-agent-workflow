@@ -35,6 +35,26 @@ If `$ARGUMENTS` is empty and no spec is in context, ask the user to paste the sp
 
 ---
 
+## Step 0 — Consult the wiki
+
+Before reading the codebase, check the repo-scoped wiki for prior plans on related topics. A past plan may already describe the technical approach — reusing it avoids rediscovering architecture decisions.
+
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/skills/wiki-ingest/scripts/wiki-query.sh" <keywords from the spec>
+```
+
+Extract 3-6 meaningful keywords from the spec in context (feature name, major components, domain terms). Run the query:
+
+- **Exit 0 (matches found):** present the top 3 matches to the user and ask:
+  > "Found related plans in `.wiki/`. Reuse one, extend one, or ignore and write a fresh plan?"
+  If the user chooses to reuse or extend, read the selected page(s) and use them as prior-art context when reading the codebase in Step 1.
+- **Exit 1 (no matches):** continue silently to Step 1.
+- **Exit 2 (no `.wiki/`):** continue silently to Step 1. Absence of a wiki is not an error.
+
+Do not block the flow. If the query script is missing or errors, continue with Step 1 — the wiki is optional context, not a hard dependency.
+
+---
+
 ## Step 1 — Read the codebase
 
 Before writing the plan, understand the existing codebase:

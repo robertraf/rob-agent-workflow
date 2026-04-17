@@ -6,7 +6,7 @@ description: >
   Use when user says "write spec", "specify feature", "define requirements", "what should
   this do", or pastes a user story / PRD / feature request.
   Do NOT include implementation details — use /plan for that.
-allowed-tools: Read, Glob, Grep
+allowed-tools: Read, Glob, Grep, Bash
 argument-hint: "[feature description or user story]"
 metadata:
   author: roberto-ramirez
@@ -32,6 +32,26 @@ $ARGUMENTS
 ```
 
 If `$ARGUMENTS` is empty, ask the user to describe the feature, change, or bug they want to address.
+
+---
+
+## Step 0 — Consult the wiki
+
+Before interviewing the user, check the repo-scoped wiki for prior specs on related topics. This avoids redoing work already captured in past sessions.
+
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/skills/wiki-ingest/scripts/wiki-query.sh" <keywords from $ARGUMENTS>
+```
+
+Extract 3-6 meaningful keywords from `$ARGUMENTS` (skip fluff). Run the query:
+
+- **Exit 0 (matches found):** present the top 3 matches to the user and ask:
+  > "Found related pages in `.wiki/`. Reuse one, extend one, or ignore and write a fresh spec?"
+  If the user chooses to reuse or extend, read the selected page(s) and treat them as part of the conversation context for the interview in Step 1.
+- **Exit 1 (no matches):** continue silently to Step 1.
+- **Exit 2 (no `.wiki/`):** continue silently to Step 1. Absence of a wiki is not an error.
+
+Do not block the flow. If the query script is missing or errors, continue with Step 1 — the wiki is optional context, not a hard dependency.
 
 ---
 
