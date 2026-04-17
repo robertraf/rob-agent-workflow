@@ -8,7 +8,7 @@ A collection of skills that implement a complete AI-assisted development cycle b
 
 **Core SDD pipeline:**
 ```
-/spec → /plan → /tasks → /implement → /ship
+/spec → /plan → /tasks → /implement → /review → /ship → /sdd:wiki-close-loop
 ```
 
 **Orchestrated pipeline (all phases with quality gates):**
@@ -26,6 +26,12 @@ A collection of skills that implement a complete AI-assisted development cycle b
 /team-review → /team-implement → /team-debug
 ```
 
+**Wiki (second brain, per-repo):**
+```
+/sdd:wiki-ingest       — write SDD artifacts to .wiki/ (--preliminary | --final)
+/sdd:wiki-close-loop   — post-merge consolidation of review findings and lessons
+```
+
 **Utility:**
 ```
 /sync-config — Sync CLAUDE.md across similar projects
@@ -36,10 +42,12 @@ Each skill lives in `skills/{skill-name}/SKILL.md`. Skills use YAML frontmatter 
 ## SDD Pipeline
 
 ```
-/spec → /plan → /tasks → /implement → /review → /ship
+/spec → /plan → /tasks → /implement → /review → /ship → /sdd:wiki-close-loop
 ```
 
-Orchestrated: `/sdd:run` runs all phases with quality gates. See `.claude/rules/sdd-workflow.md` for phase gate rules.
+Orchestrated: `/sdd:run` runs phases 1-6 with quality gates. Phase 7 (close-loop) is manual by design. See `.claude/rules/sdd-workflow.md` for phase gate rules.
+
+**`/ship` is not terminal** — the PR is a live artifact until merge. Post-review changes are expected; Phase 7 consolidates lessons once the PR actually merges.
 
 ## Skills
 
@@ -50,8 +58,10 @@ Orchestrated: `/sdd:run` runs all phases with quality gates. See `.claude/rules/
 | `/tasks` | DIVIDE — small, ordered tasks as GitHub issues |
 | `/implement` | BUILD — TDD per task (Red → Green → Refactor) |
 | `/review` | CHECK — code review before shipping |
-| `/ship` | DELIVER — conventional commits + PR via `gh` |
-| `/sdd:run` | Full pipeline orchestrator |
+| `/ship` | DELIVER — conventional commits + PR via `gh`; optional wiki preliminary ingest |
+| `/sdd:wiki-ingest` | ARCHIVE — write SDD artifacts to `.wiki/` (preliminary or final) |
+| `/sdd:wiki-close-loop` | CLOSE-LOOP — post-merge: archive review findings and lessons to `.wiki/` |
+| `/sdd:run` | Full pipeline orchestrator (phases 1-6) |
 | `/migrate` | Batch pattern migration |
 | `/review-migration` | Validate completed migrations |
 | `/sync-config` | Sync CLAUDE.md across projects |
@@ -65,6 +75,7 @@ Orchestrated: `/sdd:run` runs all phases with quality gates. See `.claude/rules/
 - Git: conventional commits, `feat/{issue}-{description}` branches. See `.claude/rules/git-conventions.md`.
 - Agents: `spec-reviewer`, `plan-reviewer` for quality gates.
 - Agent teams: enabled via `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`. See `.claude/rules/agent-teams.md`.
+- Wiki: per-repo `.wiki/` knowledge base, opt-in ingestion, grep-based matching. See `.claude/rules/wiki-conventions.md`.
 
 ## Session management
 
