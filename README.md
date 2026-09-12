@@ -152,14 +152,14 @@ This repo is its own Claude Code marketplace (`.claude-plugin/marketplace.json` 
 **From inside Claude Code (slash commands):**
 
 ```
-/plugin marketplace add h4b-dev/rob-agent-workflow
+/plugin marketplace add robertraf/rob-agent-workflow
 /plugin install sdd@rob-agent-workflow
 ```
 
 **From the CLI:**
 
 ```bash
-claude plugin marketplace add h4b-dev/rob-agent-workflow
+claude plugin marketplace add robertraf/rob-agent-workflow
 claude plugin install sdd@rob-agent-workflow            # default scope: user
 # or scope it to the current project / workspace:
 claude plugin install sdd@rob-agent-workflow -s project
